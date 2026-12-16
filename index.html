@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0D10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KKang灵感" />
+  <title>KKang 灵感台</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --card: #131720;
+      --card-elev: #191F2C;
+      --paper: #F2EEE7;
+      --ink: #14161A;
+      --text: #F3F4F6;
+      --muted: #94A3B8;
+      --line: rgba(255, 255, 255, 0.08);
+      --blue: #2962FF;
+      --green: #089981;
+      --red: #F23645;
+      --amber: #D99B5A;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-top: calc(var(--safe-top) + 60px);
+      padding-bottom: calc(var(--safe-bot) + 78px);
+      line-height: 1.5;
+    }
+    /* Top Header */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      padding: calc(var(--safe-top) + 10px) 16px 10px;
+      background: rgba(11, 13, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(242, 238, 231, 0.35);
+      background: var(--paper);
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--muted);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.off { background: var(--red); box-shadow: none; }
+    .icon-btn {
+      background: var(--card-elev);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    .container { max-width: 540px; margin: 0 auto; padding: 12px 14px 20px; }
+
+    /* Filter Chips */
+    .filters {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    /* Batch Banner */
+    .batch-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted);
+      margin: 2px 2px 12px;
+    }
+
+    /* Topic Card */
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .topic-card.picked { border-color: rgba(8, 153, 129, 0.65); }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pillar-tag {
+      font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px;
+      background: rgba(41, 98, 255, 0.16);
+      color: #7CA2FF;
+      border: 1px solid rgba(41, 98, 255, 0.3);
+    }
+    .pillar-tag.p2 { background: rgba(8, 153, 129, 0.15); color: #4ADE80; border-color: rgba(8, 153, 129, 0.3); }
+    .pillar-tag.p3 { background: rgba(217, 155, 90, 0.16); color: #F3C38E; border-color: rgba(217, 155, 90, 0.32); }
+    .src-link {
+      font-size: 12px; font-weight: 600;
+      color: var(--paper);
+      text-decoration: none;
+      background: var(--card-elev);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .card-title {
+      font-size: 17px; font-weight: 750;
+      line-height: 1.38;
+      margin: 0 0 8px;
+      color: #FFFFFF;
+    }
+    .src-meta {
+      font-size: 12px; color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .essence-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 2.5px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .essence-row { margin-bottom: 6px; color: #D8DEE9; }
+    .essence-row:last-child { margin-bottom: 0; }
+    .essence-lbl { color: var(--amber); font-weight: 700; margin-right: 4px; }
+
+    /* Multiple Choice Options */
+    .quiz-label {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 7px;
+    }
+    .angle-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .angle-opt {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--card-elev);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      font-size: 13px;
+      color: #E2E8F0;
+    }
+    .angle-opt.selected {
+      border-color: var(--blue);
+      background: rgba(41, 98, 255, 0.13);
+      color: #FFFFFF;
+    }
+    .radio-circle {
+      width: 17px; height: 17px; border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      flex-shrink: 0; margin-top: 2px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .angle-opt.selected .radio-circle { border-color: var(--blue); background: var(--blue); }
+    .angle-opt.selected .radio-circle::after {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: #FFF;
+    }
+
+    /* Fill-in-the-blank */
+    .fill-input, .big-textarea {
+      width: 100%;
+      background: #0D1016;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+    .fill-input:focus, .big-textarea:focus { border-color: var(--blue); }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 0.8fr 0.9fr 1.6fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      border: none; border-radius: 11px;
+      padding: 11px 10px;
+      font-size: 13px; font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost { background: #1A1F2B; color: var(--muted); }
+    .btn-star { background: rgba(217, 155, 90, 0.16); color: #F3C38E; border: 1px solid rgba(217, 155, 90, 0.28); }
+    .btn-primary { background: var(--paper); color: var(--ink); }
+    .btn-blue { background: var(--blue); color: #FFF; width: 100%; padding: 13px; font-size: 15px; }
+
+    /* Pair / Setup Card */
+    .pair-card {
+      background: var(--card);
+      border: 1px solid rgba(217, 155, 90, 0.4);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-top: 12px;
+    }
+    .install-tip {
+      background: rgba(41, 98, 255, 0.12);
+      border: 1px solid rgba(41, 98, 255, 0.3);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+
+    /* Bottom Tabs */
+    .tabbar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 40;
+      background: rgba(13, 16, 22, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+      padding: 6px 12px calc(var(--safe-bot) + 6px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .tab-item {
+      background: none; border: none;
+      color: var(--muted);
+      padding: 6px 4px;
+      font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer;
+    }
+    .tab-item.active { color: var(--paper); }
+    .tab-icon { font-size: 18px; line-height: 1; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--safe-bot) + 86px);
+      left: 50%; transform: translateX(-50%);
+      background: var(--paper); color: var(--ink);
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 99;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+    .hist-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="avatar" src="./icon-192.png" alt="KKang" />
+      <div>
+        <div class="brand-title">KKang 灵感台</div>
+        <div class="status-pill">
+          <span id="syncDot" class="dot off"></span>
+          <span id="syncText">未配对</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:7px;">
+      <button class="icon-btn" onclick="copyPairCode()" id="copyPairBtn" title="复制配对码">🔑 配对码</button>
+      <button class="icon-btn" onclick="refreshAll()">↻ 刷新</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Pairing View -->
+    <section id="pairSection" class="pair-card hidden">
+      <h3 style="margin:0 0 8px;font-size:17px;">🔐 绑定你的私人灵感通道</h3>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">
+        为保护你的选题库不对外公开，首次打开或「添加到主屏幕」后，请粘贴一次专属配对码（自动永久保存在本机）：
+      </p>
+      <input id="pairInput" class="fill-input" placeholder="粘贴配对码..." style="margin-bottom:12px;" />
+      <button class="btn btn-blue" onclick="saveManualPair()">立即解锁并同步选题</button>
+    </section>
+
+    <!-- Install to Home Screen Helper Banner (shown in mobile browser before standalone) -->
+    <div id="installBanner" class="install-tip hidden">
+      <span>📲 添加到主屏幕前，先点右侧复制配对码，桌面打开后粘贴一次即可永久直连。</span>
+      <button class="icon-btn" style="flex-shrink:0;background:var(--paper);color:var(--ink);" onclick="copyPairCode()">复制配对码</button>
+    </div>
+
+    <!-- TAB 1: Swipe / Cards -->
+    <section id="tabFeed" class="hidden">
+      <div class="filters" id="filterBar">
+        <button class="chip active" onclick="setFilter('all', this)">全部精选</button>
+        <button class="chip" onclick="setFilter('深度商业故事', this)">深度商业故事</button>
+        <button class="chip" onclick="setFilter('AI 视觉与工作流', this)">AI 视觉与工作流</button>
+        <button class="chip" onclick="setFilter('真实商业路径', this)">真实商业路径</button>
+      </div>
+      <div class="batch-bar">
+        <span id="batchTitle">早晚两次自动提炼（09:30 / 20:30）</span>
+        <span id="cardCount"></span>
+      </div>
+      <div id="cardsList"></div>
+    </section>
+
+    <!-- TAB 2: Quick Add Link / Fill-in -->
+    <section id="tabAdd" class="hidden">
+      <div class="topic-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:17px;">➕ 随手投喂视频 / 选题思路</h3>
+          <button class="icon-btn" onclick="pasteFromClipboard()">📋 一键粘贴</button>
+        </div>
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">
+          支持直接粘贴抖音、小红书、YouTube、X 的分享口令或链接（会自动提取网址），也可只写你突然想到的一句话选题：
+        </p>
+        <textarea id="inboxUrl" class="big-textarea" rows="3" placeholder="粘贴视频分享口令 / URL，或直接写你的选题想法..." style="margin-bottom:12px;"></textarea>
+
+        <div class="quiz-label">【选择题】归入哪条内容线？</div>
+        <div class="filters" style="padding-bottom:12px;" id="addPillarBar">
+          <button class="chip active" onclick="selectAddPillar('自动判断', this)">自动判断</button>
+          <button class="chip" onclick="selectAddPillar('深度商业故事', this)">深度商业故事</button>
+          <button class="chip" onclick="selectAddPillar('AI 视觉与工作流', this)">AI 视觉与工作流</button>
+          <button class="chip" onclick="selectAddPillar('真实商业路径', this)">真实商业路径</button>
+        </div>
+
+        <div class="quiz-label">【填空题 · 选填】你想借它表达什么 / 哪里吸引你？</div>
+        <input id="inboxNote" class="fill-input" placeholder="例如：它的开头反差很好，想改造成我们自己的案例..." style="margin-bottom:14px;" />
+
+        <label class="angle-opt selected" id="immBox" onclick="toggleImmediate()" style="margin-bottom:14px;">
+          <span class="radio-circle"></span>
+          <div>
+            <div style="font-weight:700;">⚡ 下次电脑同步时优先拆解出《骨架决策卡》</div>
+            <div style="font-size:11.5px;color:var(--muted);">取消勾选则仅静默存入灵感收件箱备选</div>
+          </div>
+        </label>
+
+        <button class="btn btn-blue" onclick="submitInbox()" id="sendInboxBtn">🚀 发送回电脑 Gemini</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: History / Submissions -->
+    <section id="tabHist" class="hidden">
+      <div class="batch-bar">
+        <span>你在手机上拍板的立项与投喂记录</span>
+        <button class="icon-btn" onclick="resetDismissed()">恢复已划走卡片</button>
+      </div>
+      <div id="histList"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-item active" id="navFeed" onclick="switchTab('feed')">
+      <span class="tab-icon">🗂️</span><span>刷选题</span>
+    </button>
+    <button class="tab-item" id="navAdd" onclick="switchTab('add')">
+      <span class="tab-icon">➕</span><span>塞链接</span>
+    </button>
+    <button class="tab-item" id="navHist" onclick="switchTab('hist')">
+      <span class="tab-icon">📋</span><span>已选单</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const LS_AUTH = 'kkang_pair_v1';
+    const LS_DISMISSED = 'kkang_dismissed_v1';
+    let auth = null;
+    let feedData = { batchLabel: '', updatedAt: '', cards: [] };
+    let submissions = [];
+    let currentFilter = 'all';
+    let selectedAngles = {};
+    let addPillar = '自动判断';
+    let immediateFlag = true;
+    let currentTab = 'feed';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (navigator.vibrate) navigator.vibrate(15);
+      setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function decodePair(code) {
+      const clean = code.trim().replace(/^.*#pair=/, '');
+      const b64 = clean.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64 + '==='.slice((b64.length + 3) % 4);
+      const obj = JSON.parse(atob(pad));
+      if (!obj.g || !obj.t) throw new Error('无效配对码');
+      return { g: obj.g, t: obj.t, raw: clean };
+    }
+
+    async function persistAuth(obj) {
+      auth = obj;
+      localStorage.setItem(LS_AUTH, JSON.stringify(obj));
+      try {
+        const c = await caches.open('kkang-auth-v1');
+        await c.put('/__auth__', new Response(JSON.stringify(obj)));
+      } catch (_) {}
+    }
+
+    async function loadAuth() {
+      if (location.hash && location.hash.includes('pair=')) {
+        try {
+          const parsed = decodePair(location.hash);
+          await persistAuth(parsed);
+          history.replaceState(null, '', location.pathname + location.search);
+          showToast('✅ 已自动配对直连电脑 Gemini');
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      if (!auth) {
+        const raw = localStorage.getItem(LS_AUTH);
+        if (raw) {
+          try { auth = JSON.parse(raw); } catch (_) {}
+        }
+      }
+      if (!auth && 'caches' in window) {
+        try {
+          const c = await caches.open('kkang-auth-v1');
+          const r = await c.match('/__auth__');
+          if (r) {
+            auth = await r.json();
+            localStorage.setItem(LS_AUTH, JSON.stringify(auth));
+          }
+        } catch (_) {}
+      }
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+      document.getElementById('installBanner').classList.toggle('hidden', !auth || isStandalone);
+      document.getElementById('copyPairBtn').classList.toggle('hidden', !auth);
+
+      if (!auth) {
+        document.getElementById('syncDot').classList.add('off');
+        document.getElementById('syncText').textContent = '待粘贴配对码';
+        document.getElementById('pairSection').classList.remove('hidden');
+        document.getElementById('tabFeed').classList.add('hidden');
+        document.getElementById('tabAdd').classList.add('hidden');
+        document.getElementById('tabHist').classList.add('hidden');
+        return false;
+      }
+      document.getElementById('pairSection').classList.add('hidden');
+      document.getElementById('syncDot').classList.remove('off');
+      document.getElementById('syncText').textContent = '已直连本机 Gemini';
+      switchTab(currentTab);
+      return true;
+    }
+
+    async function saveManualPair() {
+      const val = document.getElementById('pairInput').value;
+      try {
+        const parsed = decodePair(val);
+        await persistAuth(parsed);
+        await loadAuth();
+        await refreshAll();
+      } catch (e) {
+        showToast('❌ 配对码格式不对，请重新复制');
+      }
+    }
+
+    async function copyPairCode() {
+      if (!auth || !auth.raw) return;
+      try {
+        await navigator.clipboard.writeText(auth.raw);
+        showToast('🔑 已复制配对码，主屏幕打开粘贴即可');
+      } catch (_) {
+        prompt('请长按复制以下配对码：', auth.raw);
+      }
+    }
+
+    async function ghGistGet() {
+      const res = await fetch(`https://api.github.com/gists/${auth.g}?t=${Date.now()}`, {
+        headers: {
+          'Authorization': `Bearer ${auth.t}`,
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function ghGistPatchFiles(filesObj) {
+      const res = await fetch(`https://api.github.com/gists/${auth.g}`, {
+        method: 'PATCH',
+        headers: {
+          'Authorization': `Bearer ${auth.t}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ files: filesObj })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function refreshAll() {
+      if (!auth) return;
+      document.getElementById('syncText').textContent = '同步中...';
+      try {
+        const g = await ghGistGet();
+        if (g.files['feeds.json'] && g.files['feeds.json'].content) {
+          feedData = JSON.parse(g.files['feeds.json'].content);
+        }
+        if (g.files['submissions.json'] && g.files['submissions.json'].content) {
+          const parsed = JSON.parse(g.files['submissions.json'].content);
+          submissions = Array.isArray(parsed.items) ? parsed.items : [];
+        }
+        document.getElementById('syncDot').classList.remove('off');
+        document.getElementById('syncText').textContent = '已同步 · ' + (feedData.batchLabel || '最新');
+        renderCards();
+        renderHistory();
+      } catch (e) {
+        console.error(e);
+        document.getElementById('syncDot').classList.add('off');
+        document.getElementById('syncText').textContent = '网络重试中';
+        showToast('⚠️ 同步失败，请检查网络或配对码');
+      }
+    }
+
+    function getDismissed() {
+      try { return JSON.parse(localStorage.getItem(LS_DISMISSED) || '[]'); } catch (_) { return []; }
+    }
+    function dismissCard(id) {
+      const arr = getDismissed();
+      if (!arr.includes(id)) arr.push(id);
+      localStorage.setItem(LS_DISMISSED, JSON.stringify(arr));
+      renderCards();
+      showToast('已划走（可在「已选单」恢复）');
+    }
+    function resetDismissed() {
+      localStorage.removeItem(LS_DISMISSED);
+      renderCards();
+      showToast('已恢复全部划走卡片');
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('#filterBar .chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards();
+    }
+
+    function chooseAngle(cardId, idx) {
+      selectedAngles[cardId] = idx;
+      renderCards();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function renderCards() {
+      const list = document.getElementById('cardsList');
+      const dismissed = getDismissed();
+      const pickedIds = new Set(submissions.filter((s) => s.action === 'pick_topic').map((s) => s.cardId));
+      if (feedData.batchLabel) {
+        document.getElementById('batchTitle').textContent = `${feedData.batchLabel}（早 09:30 / 晚 20:30 自动更新）`;
+      }
+      const cards = (feedData.cards || []).filter((c) => {
+        if (dismissed.includes(c.id)) return false;
+        if (currentFilter !== 'all' && c.pillar !== currentFilter) return false;
+        return true;
+      });
+      document.getElementById('cardCount').textContent = `共 ${cards.length} 张`;
+
+      if (!cards.length) {
+        list.innerHTML = `<div class="topic-card" style="text-align:center;color:var(--muted);padding:32px 16px;">当前分类已刷完，可切换顶部分类或点「➕ 塞链接」随手投喂新视频。</div>`;
+        return;
+      }
+
+      list.innerHTML = cards.map((c) => {
+        const pClass = c.pillar === 'AI 视觉与工作流' ? 'p2' : (c.pillar === '真实商业路径' ? 'p3' : '');
+        const selIdx = selectedAngles[c.id] ?? 0;
+        const isPicked = pickedIds.has(c.id);
+        const anglesHtml = (c.angles || []).map((a, idx) => `
+          <div class="angle-opt ${selIdx === idx ? 'selected' : ''}" onclick="chooseAngle('${escapeHtml(c.id)}', ${idx})">
+            <span class="radio-circle"></span>
+            <div>${escapeHtml(a)}</div>
+          </div>
+        `).join('');
+
+        return `
+          <article class="topic-card ${isPicked ? 'picked' : ''}">
+            <div class="card-head">
+              <span class="pillar-tag ${pClass}">${escapeHtml(c.pillar)}</span>
+              <a class="src-link" href="${escapeHtml(c.sourceUrl)}" target="_blank" rel="noopener">🔗 看原片 ↗</a>
+            </div>
+            <h2 class="card-title">${escapeHtml(c.title)}</h2>
+            <div class="src-meta">来源：${escapeHtml(c.sourceAuthor)} · 《${escapeHtml(c.sourceTitle)}》</div>
+            <div class="essence-box">
+              <div class="essence-row"><span class="essence-lbl">原片爆点｜</span>${escapeHtml(c.whyHot)}</div>
+              <div class="essence-row"><span class="essence-lbl">一手增量｜</span>${escapeHtml(c.hardFact)}</div>
+              <div class="essence-row"><span class="essence-lbl">KKang切法｜</span>${escapeHtml(c.ourTwist)}</div>
+            </div>
+            <div class="quiz-label">【选择题】点选切入方向</div>
+            <div class="angle-list">${anglesHtml}</div>
+            <div class="quiz-label">【填空题 · 选填】补充你的真实判断或指定细节</div>
+            <input class="fill-input" id="note_${escapeHtml(c.id)}" placeholder="不填则直接按上方所选方向出 1 页骨架卡..." />
+            <div class="action-row">
+              <button class="btn btn-ghost" onclick="dismissCard('${escapeHtml(c.id)}')">✕ 划走</button>
+              <button class="btn btn-star" onclick="pickCard('${escapeHtml(c.id)}', 'shortlist')">⭐ 备选</button>
+              <button class="btn btn-primary" onclick="pickCard('${escapeHtml(c.id)}', 'approve')">${isPicked ? '✅ 已立项（再推）' : '🔥 立项出脚本'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function appendSubmission(entry) {
+      const g = await ghGistGet();
+      let cur = { items: [] };
+      if (g.files['submissions.json'] && g.files['submissions.json'].content) {
+        try { cur = JSON.parse(g.files['submissions.json'].content); } catch (_) {}
+      }
+      if (!Array.isArray(cur.items)) cur.items = [];
+      cur.items.unshift(entry);
+      await ghGistPatchFiles({
+        'submissions.json': { content: JSON.stringify(cur, null, 2) }
+      });
+      submissions = cur.items;
+      renderCards();
+      renderHistory();
+    }
+
+    async function pickCard(cardId, decision) {
+      const c = (feedData.cards || []).find((x) => x.id === cardId);
+      if (!c) return;
+      const selIdx = selectedAngles[cardId] ?? 0;
+      const angle = (c.angles || [])[selIdx] || '';
+      const noteEl = document.getElementById('note_' + cardId);
+      const userNote = noteEl ? noteEl.value.trim() : '';
+      showToast('正在推回电脑 Gemini...');
+      try {
+        await appendSubmission({
+          id: 'sub_' + Date.now(),
+          createdAt: new Date().toISOString(),
+          action: 'pick_topic',
+          decision,
+          cardId: c.id,
+          pillar: c.pillar,
+          title: c.title,
+          sourceUrl: c.sourceUrl,
+          selectedAngle: angle,
+          userNote,
+          syncedToPc: false
+        });
+        if (noteEl) noteEl.value = '';
+        showToast(decision === 'approve' ? '🔥 已立项！电脑将优先生成骨架卡' : '⭐ 已收入备选池');
+      } catch (e) {
+        showToast('❌ 推送失败：' + e.message);
+      }
+    }
+
+    function selectAddPillar(p, btn) {
+      addPillar = p;
+      document.querySelectorAll('#addPillarBar .chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleImmediate() {
+      immediateFlag = !immediateFlag;
+      document.getElementById('immBox').classList.toggle('selected', immediateFlag);
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) {
+          document.getElementById('inboxUrl').value = txt;
+          showToast('📋 已粘贴');
+        }
+      } catch (_) {
+        showToast('请直接在输入框长按粘贴');
+      }
+    }
+
+    async function submitInbox() {
+      const raw = document.getElementById('inboxUrl').value.trim();
+      const note = document.getElementById('inboxNote').value.trim();
+      if (!raw && !note) {
+        showToast('请先粘贴视频链接或写一句选题想法');
+        return;
+      }
+      const urlMatch = raw.match(/https?:\/\/[^\s"'<>]+/);
+      const extractedUrl = urlMatch ? urlMatch[0] : '';
+      const btn = document.getElementById('sendInboxBtn');
+      btn.disabled = true;
+      btn.textContent = '推送中...';
+      try {
+        await appendSubmission({
+          id: 'sub_' + Date.now(),
+          createdAt: new Date().toISOString(),
+          action: 'inbox_add',
+          rawText: raw,
+          extractedUrl,
+          pillar: addPillar,
+          userNote: note,
+          immediate: immediateFlag,
+          syncedToPc: false
+        });
+        document.getElementById('inboxUrl').value = '';
+        document.getElementById('inboxNote').value = '';
+        showToast('🚀 已投喂回电脑灵感收件箱！');
+        switchTab('hist');
+      } catch (e) {
+        showToast('❌ 发送失败：' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 发送回电脑 Gemini';
+      }
+    }
+
+    function renderHistory() {
+      const el = document.getElementById('histList');
+      if (!submissions.length) {
+        el.innerHTML = `<div class="topic-card" style="text-align:center;color:var(--muted);">暂无手机操作记录，去「刷选题」点选一张或「塞链接」投喂吧。</div>`;
+        return;
+      }
+      el.innerHTML = submissions.map((s) => {
+        const badge = s.syncedToPc
+          ? `<span style="color:#4ADE80;font-weight:700;">✅ 电脑已接单</span>`
+          : `<span style="color:var(--amber);font-weight:700;">⏳ 待电脑同步</span>`;
+        const title = s.action === 'pick_topic'
+          ? `${s.decision === 'approve' ? '🔥 立项' : '⭐ 备选'}｜${escapeHtml(s.title)}`
+          : `➕ 投喂｜${escapeHtml(s.rawText || s.extractedUrl)}`;
+        const sub = s.action === 'pick_topic'
+          ? `方向：${escapeHtml(s.selectedAngle)}`
+          : `栏目：${escapeHtml(s.pillar)} · ${s.immediate ? '优先拆骨架卡' : '存入收件箱'}`;
+        return `
+          <div class="hist-item">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:4px;">
+              <span>${new Date(s.createdAt).toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' })}</span>
+              ${badge}
+            </div>
+            <div style="font-weight:700;margin-bottom:4px;">${title}</div>
+            <div style="font-size:12px;color:var(--muted);">${sub}</div>
+            ${s.userNote ? `<div style="font-size:12px;color:#F3C38E;margin-top:4px;">备注：${escapeHtml(s.userNote)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      if (!auth) return;
+      document.getElementById('tabFeed').classList.toggle('hidden', tab !== 'feed');
+      document.getElementById('tabAdd').classList.toggle('hidden', tab !== 'add');
+      document.getElementById('tabHist').classList.toggle('hidden', tab !== 'hist');
+      document.getElementById('navFeed').classList.toggle('active', tab === 'feed');
+      document.getElementById('navAdd').classList.toggle('active', tab === 'add');
+      document.getElementById('navHist').classList.toggle('active', tab === 'hist');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    loadAuth().then((ok) => { if (ok) refreshAll(); });
+  </script>
+</body>
+</html>
