@@ -1,11 +1,11 @@
 {
-  "name": "KKang 灵感台",
-  "short_name": "KKang灵感",
-  "description": "KKang 四平台视频来源精选刷卡与随手投喂轻应用",
+  "name": "KKang 信号台",
+  "short_name": "信号台",
+  "description": "过滤杂音，只留信号｜KKang 高信噪比信息源、内容库与知识库",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0B0D10",
   "theme_color": "#0B0D10",
   "icons": [
