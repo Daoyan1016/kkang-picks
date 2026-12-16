@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kkang-shell-v2';
+const CACHE_NAME = 'kkang-shell-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -25,7 +25,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (url.hostname === 'api.github.com' || url.hostname === 'gist.githubusercontent.com') {
+  if (url.origin !== self.location.origin) {
     return;
   }
   e.respondWith(
