@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="信号台" />
-  <title>KKang 信号台｜信息源与双库</title>
+  <title>KKang 信号台｜学习与视频总台</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./favicon-64.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -23,7 +23,7 @@
       --text: #F3F4F6;
       --muted: #94A3B8;
       --line: rgba(255, 255, 255, 0.08);
-      --line-strong: rgba(255, 255, 255, 0.15);
+      --line-strong: rgba(255, 255, 255, 0.16);
       --blue: #2962FF;
       --green: #089981;
       --red: #F23645;
@@ -38,18 +38,17 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100dvh;
-      line-height: 1.52;
+      line-height: 1.54;
       padding-top: calc(var(--safe-top) + 60px);
-      padding-bottom: calc(var(--safe-bot) + 80px);
+      padding-bottom: calc(var(--safe-bot) + 82px);
     }
 
-    /* Mobile Top Header */
     .topbar {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 50;
-      padding: calc(var(--safe-top) + 10px) 16px 10px;
-      background: rgba(11, 13, 16, 0.9);
+      padding: calc(var(--safe-top) + 10px) 15px 10px;
+      background: rgba(11, 13, 16, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
@@ -66,7 +65,7 @@
       background: var(--paper);
       flex-shrink: 0;
     }
-    .brand-title { font-size: 16px; font-weight: 750; letter-spacing: 0.2px; }
+    .brand-title { font-size: 16px; font-weight: 760; letter-spacing: 0.2px; }
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 11px; color: var(--muted);
@@ -74,24 +73,19 @@
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); flex-shrink: 0; }
     .dot.off { background: var(--red); box-shadow: none; }
 
-    /* Desktop Left Rail (hidden on mobile) */
     .side-rail { display: none; }
-
-    .app-shell { max-width: 600px; margin: 0 auto; }
-    .container { padding: 12px 14px 24px; }
+    .app-shell { max-width: 620px; margin: 0 auto; }
+    .container { padding: 12px 14px 26px; }
 
     @media (min-width: 940px) {
-      body {
-        padding-top: 0;
-        padding-bottom: 0;
-      }
+      body { padding-top: 0; padding-bottom: 0; }
       .topbar { display: none; }
       .tabbar { display: none !important; }
       .app-shell {
-        max-width: 1440px;
+        max-width: 1460px;
         margin: 0 auto;
         display: grid;
-        grid-template-columns: 256px minmax(0, 1fr);
+        grid-template-columns: 262px minmax(0, 1fr);
         min-height: 100dvh;
       }
       .side-rail {
@@ -106,8 +100,8 @@
         border-right: 1px solid var(--line);
       }
       .container {
-        padding: 26px 32px 48px;
-        max-width: 1160px;
+        padding: 26px 32px 52px;
+        max-width: 1180px;
       }
       .cards-grid {
         display: grid;
@@ -117,9 +111,8 @@
       }
       .cards-grid .topic-card,
       .cards-grid .src-card,
-      .cards-grid .lib-card {
-        margin-bottom: 0;
-      }
+      .cards-grid .lib-card { margin-bottom: 0; }
+      .full-span { grid-column: 1 / -1; }
       .two-col-desk {
         display: grid;
         grid-template-columns: minmax(360px, 0.95fr) minmax(380px, 1.05fr);
@@ -136,14 +129,13 @@
       color: var(--muted);
       border-radius: 12px;
       padding: 11px 13px;
-      font-size: 14px;
-      font-weight: 650;
+      font-size: 13.8px;
+      font-weight: 660;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-align: left;
-      transition: background 0.15s, color 0.15s;
     }
     .rail-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
     .rail-btn.active {
@@ -176,7 +168,6 @@
     .stat-num { font-size: 17px; font-weight: 800; color: var(--paper); line-height: 1.2; }
     .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* Buttons & Controls */
     .icon-btn {
       background: var(--card-elev);
       color: var(--text);
@@ -184,7 +175,7 @@
       border-radius: 10px;
       padding: 6px 11px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 650;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -195,7 +186,6 @@
     .icon-btn:active { transform: scale(0.97); }
     .icon-btn.accent { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 
-    /* Segmented Control */
     .seg-bar {
       display: inline-flex;
       background: var(--card);
@@ -214,16 +204,12 @@
       padding: 7px 13px;
       border-radius: 9px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 720;
       cursor: pointer;
       white-space: nowrap;
     }
-    .seg-btn.active {
-      background: var(--paper);
-      color: var(--ink);
-    }
+    .seg-btn.active { background: var(--paper); color: var(--ink); }
 
-    /* Filter Chips */
     .filters {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px;
       scrollbar-width: none;
@@ -252,12 +238,8 @@
     }
 
     .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px;
     }
     .section-title { font-size: 19px; font-weight: 800; margin: 0; letter-spacing: 0.2px; }
     .batch-bar {
@@ -266,7 +248,6 @@
       margin: 2px 2px 13px;
     }
 
-    /* Cards */
     .topic-card, .src-card, .lib-card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -275,7 +256,10 @@
       margin-bottom: 14px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
-    .topic-card.picked { border-color: rgba(8, 153, 129, 0.65); }
+    .lib-card.approved-project {
+      border-color: rgba(217, 155, 90, 0.5);
+      background: linear-gradient(180deg, #161B26 0%, #131720 100%);
+    }
     .card-head {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       margin-bottom: 10px;
@@ -296,14 +280,13 @@
       border: 1px solid rgba(8, 153, 129, 0.3);
     }
     .type-tag.out {
-      background: rgba(217, 155, 90, 0.16);
+      background: rgba(217, 155, 90, 0.18);
       color: #F3C38E;
-      border: 1px solid rgba(217, 155, 90, 0.32);
+      border: 1px solid rgba(217, 155, 90, 0.38);
     }
     .tier-badge {
       font-size: 11px; font-weight: 800;
       padding: 2px 7px; border-radius: 6px;
-      letter-spacing: 0.3px;
     }
     .tier-S { background: rgba(217, 155, 90, 0.22); color: #FFD099; border: 1px solid rgba(217, 155, 90, 0.45); }
     .tier-A { background: rgba(41, 98, 255, 0.18); color: #93B4FF; border: 1px solid rgba(41, 98, 255, 0.38); }
@@ -327,17 +310,88 @@
     }
 
     .src-link {
-      font-size: 11.5px; font-weight: 650;
+      font-size: 11.5px; font-weight: 680;
       color: var(--paper);
       text-decoration: none;
       background: var(--card-elev);
-      padding: 4px 10px;
+      padding: 4.5px 9.5px;
       border-radius: 8px;
       border: 1px solid var(--line);
       display: inline-flex; align-items: center; gap: 4px;
       cursor: pointer;
     }
     .src-link:hover { border-color: var(--line-strong); background: var(--card-hover); }
+    .src-link.play-btn {
+      background: rgba(8, 153, 129, 0.18);
+      color: #5EEAD4;
+      border-color: rgba(8, 153, 129, 0.4);
+    }
+
+    /* Inline 16:9 YouTube Player Box */
+    .yt-embed-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--line-strong);
+      margin: 10px 0 12px;
+    }
+    .yt-embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* 4-Step Pipeline Bar for Video Projects */
+    .pipeline-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0 13px;
+    }
+    .pipe-step {
+      background: #0E1219;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--muted);
+      text-align: center;
+      cursor: pointer;
+    }
+    .pipe-step.active {
+      background: rgba(217, 155, 90, 0.2);
+      color: #FFD099;
+      border-color: var(--amber);
+    }
+    .pipe-step.done {
+      background: rgba(8, 153, 129, 0.14);
+      color: #5EEAD4;
+      border-color: rgba(8, 153, 129, 0.35);
+    }
+    @media (max-width: 540px) {
+      .pipeline-bar { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Study Status Pill */
+    .study-pill {
+      font-size: 11.5px;
+      font-weight: 720;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: var(--card-elev);
+      color: var(--text);
+    }
+    .study-todo { color: #FCA5A5; border-color: rgba(242,54,69,0.35); background: rgba(242,54,69,0.12); }
+    .study-learning { color: #FFD099; border-color: rgba(217,155,90,0.4); background: rgba(217,155,90,0.15); }
+    .study-mastered { color: #5EEAD4; border-color: rgba(8,153,129,0.4); background: rgba(8,153,129,0.15); }
 
     .card-title {
       font-size: 16.5px; font-weight: 760;
@@ -345,23 +399,31 @@
       margin: 0 0 7px;
       color: #FFFFFF;
     }
-    .src-meta {
-      font-size: 12px; color: var(--muted);
-      margin-bottom: 11px;
-    }
+    .src-meta { font-size: 12px; color: var(--muted); margin-bottom: 11px; }
     .essence-box {
       background: rgba(255, 255, 255, 0.03);
       border-left: 2.5px solid var(--amber);
       border-radius: 0 10px 10px 0;
       padding: 10px 12px;
-      margin-bottom: 13px;
-      font-size: 12.8px;
+      margin-bottom: 12px;
+      font-size: 12.9px;
     }
-    .essence-row { margin-bottom: 6px; color: #D8DEE9; }
+    .essence-box.green-left { border-left-color: var(--green); }
+    .essence-box.blue-left { border-left-color: var(--blue); }
+    .essence-row { margin-bottom: 7px; color: #D8DEE9; }
     .essence-row:last-child { margin-bottom: 0; }
-    .essence-lbl { color: var(--amber); font-weight: 700; margin-right: 4px; }
+    .essence-lbl { color: var(--amber); font-weight: 720; margin-right: 4px; }
+    .green-left .essence-lbl { color: #5EEAD4; }
+    .blue-left .essence-lbl { color: #93B4FF; }
 
-    /* Multiple Choice & Inputs */
+    .moves-list {
+      margin: 6px 0 0;
+      padding-left: 17px;
+      color: #E2E8F0;
+      font-size: 12.7px;
+    }
+    .moves-list li { margin-bottom: 5px; }
+
     .quiz-label {
       font-size: 11px; font-weight: 700; color: var(--muted);
       letter-spacing: 0.4px;
@@ -416,7 +478,7 @@
     .btn {
       border: none; border-radius: 10px;
       padding: 10px 8px;
-      font-size: 12.2px; font-weight: 700;
+      font-size: 12.2px; font-weight: 720;
       cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       white-space: nowrap;
@@ -437,9 +499,9 @@
       color: var(--muted);
       border: 1px solid var(--line);
       border-radius: 7px;
-      padding: 4px 9px;
-      font-size: 11.5px;
-      font-weight: 650;
+      padding: 5px 10px;
+      font-size: 11.8px;
+      font-weight: 660;
       cursor: pointer;
     }
     .mini-btn:hover { color: var(--text); border-color: var(--line-strong); }
@@ -480,7 +542,6 @@
       .action-row-4 { grid-template-columns: 1fr 1fr; }
     }
 
-    /* Mobile Bottom Tabbar (4 tabs) */
     .tabbar {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -497,7 +558,7 @@
       background: none; border: none;
       color: var(--muted);
       padding: 5px 2px;
-      font-size: 11px; font-weight: 650;
+      font-size: 11px; font-weight: 660;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       cursor: pointer;
       position: relative;
@@ -527,24 +588,31 @@
       max-width: 90vw;
       text-align: center;
     }
-    @media (min-width: 940px) {
-      .toast { bottom: 28px; }
-    }
+    @media (min-width: 940px) { .toast { bottom: 28px; } }
     .toast.show { opacity: 1; }
     .hidden { display: none !important; }
     .note-banner {
       background: rgba(217, 155, 90, 0.1);
-      border: 1px dashed rgba(217, 155, 90, 0.35);
+      border: 1px dashed rgba(217, 155, 90, 0.38);
       border-radius: 9px;
-      padding: 7px 10px;
-      font-size: 12px;
+      padding: 8px 11px;
+      font-size: 12.3px;
       color: #F3C38E;
       margin-top: 8px;
+    }
+    .flow-guide {
+      background: rgba(41, 98, 255, 0.08);
+      border: 1px solid rgba(41, 98, 255, 0.25);
+      border-radius: 13px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12.3px;
+      color: #CBD5E1;
     }
   </style>
 </head>
 <body>
-  <!-- Mobile Header -->
+  <!-- Mobile Top Header -->
   <header class="topbar">
     <div class="brand">
       <img class="avatar" src="./icon-192.png" alt="KKang" />
@@ -570,7 +638,7 @@
           <img class="avatar" src="./icon-192.png" alt="KKang" style="width:40px;height:40px;" />
           <div>
             <div class="brand-title" style="font-size:17px;">KKang 信号台</div>
-            <div style="font-size:11.5px;color:var(--muted);">过滤杂音 · 只留高价值信号</div>
+            <div style="font-size:11.5px;color:var(--muted);">手机灵感输入 ↔ 电脑学习与视频总台</div>
           </div>
         </div>
         <div class="status-pill" style="margin:6px 0 4px 2px;">
@@ -582,11 +650,11 @@
           <button class="rail-btn active" id="railFeed" onclick="switchTab('feed')">
             <span>📡 今日精选</span><span class="rail-badge" id="badgeFeed">0</span>
           </button>
+          <button class="rail-btn" id="railLib" onclick="switchTab('lib')">
+            <span>🎯 学习与视频总台</span><span class="rail-badge" id="badgeLib">0</span>
+          </button>
           <button class="rail-btn" id="railSources" onclick="switchTab('sources')">
             <span>🧭 信息源库</span><span class="rail-badge" id="badgeSources">0</span>
-          </button>
-          <button class="rail-btn" id="railLib" onclick="switchTab('lib')">
-            <span>📚 双库沉淀</span><span class="rail-badge" id="badgeLib">0</span>
           </button>
           <button class="rail-btn" id="railAdd" onclick="switchTab('add')">
             <span>➕ 投喂共建</span><span class="rail-badge" id="badgeAdd">0</span>
@@ -595,27 +663,27 @@
 
         <div class="rail-stats">
           <div class="stat-box">
-            <div class="stat-num" id="statS">0</div>
-            <div class="stat-lbl">S 核心必看</div>
+            <div class="stat-num" id="statProj">0</div>
+            <div class="stat-lbl">在制立项片</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statStudy">0</div>
+            <div class="stat-lbl">拆解学习室</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statKnw">0</div>
+            <div class="stat-lbl">认知知识库</div>
           </div>
           <div class="stat-box">
             <div class="stat-num" id="statActiveSrc">0</div>
             <div class="stat-lbl">活跃信息源</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="statCnt">0</div>
-            <div class="stat-lbl">内容库</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="statKnw">0</div>
-            <div class="stat-lbl">知识库</div>
           </div>
         </div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:8px;">
         <div style="font-size:11px;color:var(--muted);line-height:1.45;">
-          每日 <b>06:00</b> &amp; <b>19:10</b> 自动混合推送并评审新投喂链接
+          手机/电脑同一云端库实时双向同步｜每日 <b>06:00</b> &amp; <b>19:10</b> 自动推卡与拆解
         </div>
         <div style="display:flex;gap:7px;">
           <button class="icon-btn" style="flex:1;" onclick="refreshAll()">↻ 立即同步</button>
@@ -628,26 +696,26 @@
     <main class="container">
       <!-- Pairing View -->
       <section id="pairSection" class="pair-card hidden">
-        <h3 style="margin:0 0 8px;font-size:18px;">🔐 绑定你的私人信号台</h3>
+        <h3 style="margin:0 0 8px;font-size:18px;">🔐 绑定你的私人信号台与学习总台</h3>
         <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">
-          公开页面不含任何私人数据。首次打开或「添加到主屏幕」后，粘贴一次专属配对码即可永久直连你的私密信息源与双库：
+          电脑上直接双击桌面的<b>「KKang 信号台总台」</b>即可免输码直开；新手机首次打开粘贴一次配对码即永久同步：
         </p>
         <input id="pairInput" class="fill-input" placeholder="粘贴配对码..." style="margin-bottom:12px;" />
-        <button class="btn btn-blue" onclick="saveManualPair()">立即解锁并同步信号台</button>
+        <button class="btn btn-blue" onclick="saveManualPair()">立即解锁并同步总台</button>
       </section>
 
-      <!-- Install Helper Banner -->
+      <!-- Install Banner -->
       <div id="installBanner" class="install-tip hidden">
-        <span>📲 添加到手机主屏幕前，先点右侧复制配对码，桌面打开粘贴一次即永久免登。</span>
+        <span>📲 添加到手机主屏幕前，先点右侧复制配对码，桌面打开粘贴一次即永久直连。</span>
         <button class="icon-btn accent" style="flex-shrink:0;" onclick="copyPairCode()">复制配对码</button>
       </div>
 
-      <!-- TAB 1: 今日精选 (Mixed Push: Thinking/Capability + Topic/Video Ref) -->
+      <!-- TAB 1: 今日精选 -->
       <section id="tabFeed" class="hidden">
         <div class="section-head">
           <div>
             <h1 class="section-title">📡 今日精选</h1>
-            <div style="font-size:12px;color:var(--muted);" id="batchTitle">早 06:00 / 晚 19:10 跨领域混合推送（单源上限 1 条）</div>
+            <div style="font-size:12px;color:var(--muted);" id="batchTitle">早 06:00 / 晚 19:10 跨领域混合推送｜支持页内直接播片</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
             <span style="font-size:12px;color:var(--muted);" id="cardCount"></span>
@@ -665,27 +733,67 @@
         <div id="cardsList" class="cards-grid"></div>
       </section>
 
-      <!-- TAB 2: 信息源库 (6 Core Domains + Matrix Pool, S/A/B Tiers) -->
+      <!-- TAB 2: 学习与视频总台 (Feedback -> Study & Video Production Workbench!) -->
+      <section id="tabLib" class="hidden">
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">🎯 学习与视频制作总台</h1>
+            <div style="font-size:12px;color:var(--muted);">你在手机上的每次立项、投喂和批注，都会在这里变成「骨架决策卡」或「逐秒拆解学习卡」</div>
+          </div>
+          <button class="icon-btn accent" onclick="toggleQuickNoteDrawer()">＋ 记一条学习心得</button>
+        </div>
+
+        <div class="flow-guide">
+          <b>🔄 闭环用法</b>：① 手机刷卡或投喂视频 → ② 自动反哺进下方三轨工作台（支持<b>▶️ 页内边播原片边看拆解</b>、写笔记电脑手机实时同步） → ③ 在<b>「🎬 视频立项台」</b>勾选骨架方案或一键复制指令开写口播净稿！
+        </div>
+
+        <!-- Quick Knowledge Note Drawer -->
+        <div id="quickNoteDrawer" class="drawer-box hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+            <b style="font-size:14px;">🧠 随手沉淀一条学习心得 / 知识卡</b>
+            <button class="mini-btn" onclick="toggleQuickNoteDrawer()">收起</button>
+          </div>
+          <div class="form-grid">
+            <input id="knwTitle" class="fill-input" placeholder="标题 / 学到的核心招式或模型*" />
+            <select id="knwDomain" class="sel-input"></select>
+          </div>
+          <textarea id="knwSummary" class="big-textarea" rows="3" placeholder="写下你消化后的判断、话术公式或操作步骤..." style="margin-bottom:8px;"></textarea>
+          <input id="knwUrl" class="fill-input" placeholder="关联视频/文章链接 https://...（选填）" style="margin-bottom:10px;" />
+          <button class="btn btn-primary" style="width:100%;padding:11px;" onclick="createKnowledgeNote()">✓ 存入知识库并同步</button>
+        </div>
+
+        <div class="seg-bar">
+          <button class="seg-btn active" id="libSegProjects" onclick="setLibMode('projects')">🎬 视频立项台 (0)</button>
+          <button class="seg-btn" id="libSegStudy" onclick="setLibMode('study')">🔬 爆款拆解学习室 (0)</button>
+          <button class="seg-btn" id="libSegKnow" onclick="setLibMode('knowledge')">🧠 认知与知识库 (0)</button>
+        </div>
+
+        <input id="libSearchInput" class="fill-input" placeholder="🔍 搜索立项片、话术拆解、金句或你的学习笔记..." oninput="renderLibrary()" style="margin-bottom:10px;" />
+        <div class="filters" id="libSubFilterBar" style="margin-bottom:8px;"></div>
+
+        <div id="libList" class="cards-grid"></div>
+      </section>
+
+      <!-- TAB 3: 信息源库 -->
       <section id="tabSources" class="hidden">
         <div class="section-head">
           <div>
             <h1 class="section-title">🧭 高信噪比信息源库</h1>
-            <div style="font-size:12px;color:var(--muted);" id="srcSummaryLine">S 核心必看 · A 优质常备 · B 观察候选</div>
+            <div style="font-size:12px;color:var(--muted);" id="srcSummaryLine">全部 YouTube 频道已升级为 App 永久兼容链接</div>
           </div>
           <div style="display:flex;gap:7px;">
-            <button class="icon-btn" onclick="switchTab('add')">🔗 塞链接去评审</button>
+            <button class="icon-btn" onclick="switchTab('add')">🔗 塞链接去拆解</button>
             <button class="icon-btn accent" onclick="toggleAddSourceDrawer()">＋ 新增信息源</button>
           </div>
         </div>
 
-        <!-- Add Source Drawer -->
         <div id="addSourceDrawer" class="drawer-box hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <b style="font-size:14.5px;">➕ 手动收录新博主 / 频道 / 专栏</b>
             <button class="mini-btn" onclick="toggleAddSourceDrawer()">收起</button>
           </div>
           <div class="form-grid">
-            <input id="newSrcName" class="fill-input" placeholder="名称（如：Dwarkesh Patel / 某某博主）*" />
+            <input id="newSrcName" class="fill-input" placeholder="名称（如：某博主）*" />
             <input id="newSrcUrl" class="fill-input" placeholder="主页或代表作链接 https://...（选填）" />
           </div>
           <div class="form-grid">
@@ -715,11 +823,11 @@
             <button class="chip" onclick="toggleNewSrcRole('视频参考', this)">视频参考</button>
           </div>
           <input id="newSrcWhy" class="fill-input" placeholder="为什么关注他？（1 句核心价值）" style="margin-bottom:8px;" />
-          <input id="newSrcCaveat" class="fill-input" placeholder="去糟粕 / 使用备注（如：只看长访谈，跳过广告带货）" style="margin-bottom:10px;" />
+          <input id="newSrcCaveat" class="fill-input" placeholder="去糟粕 / 使用备注" style="margin-bottom:10px;" />
           <button class="btn btn-primary" style="width:100%;padding:11px;" onclick="createSource()">✓ 保存进信息源库并同步</button>
         </div>
 
-        <input id="srcSearchInput" class="fill-input" placeholder="🔍 搜索博主名、编号(如 IV-01)、关注理由、避坑关键词..." oninput="renderSources()" style="margin-bottom:10px;" />
+        <input id="srcSearchInput" class="fill-input" placeholder="🔍 搜索博主名、编号(如 IV-01)、@handle、关注理由..." oninput="renderSources()" style="margin-bottom:10px;" />
 
         <div class="filters" id="srcDomainBar"></div>
         <div class="filters" id="srcTierBar">
@@ -740,84 +848,47 @@
         <div id="sourcesList" class="cards-grid"></div>
       </section>
 
-      <!-- TAB 3: 双库沉淀 (Content Library + Knowledge Library) -->
-      <section id="tabLib" class="hidden">
-        <div class="section-head">
-          <div>
-            <h1 class="section-title">📚 双库沉淀</h1>
-            <div style="font-size:12px;color:var(--muted);">内容库反哺视频创作 · 知识库沉淀个人认知与硬能力</div>
-          </div>
-          <button class="icon-btn accent" onclick="toggleQuickNoteDrawer()">＋ 记一条认知/笔记</button>
-        </div>
-
-        <!-- Quick Knowledge Note Drawer -->
-        <div id="quickNoteDrawer" class="drawer-box hidden">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
-            <b style="font-size:14px;">🧠 随手沉淀一条知识库卡片</b>
-            <button class="mini-btn" onclick="toggleQuickNoteDrawer()">收起</button>
-          </div>
-          <div class="form-grid">
-            <input id="knwTitle" class="fill-input" placeholder="标题 / 核心模型或结论*" />
-            <select id="knwDomain" class="sel-input"></select>
-          </div>
-          <textarea id="knwSummary" class="big-textarea" rows="3" placeholder="写下你消化后的判断、公式、踩坑复盘或关键操作步骤..." style="margin-bottom:8px;"></textarea>
-          <input id="knwUrl" class="fill-input" placeholder="关联原链接 https://...（选填）" style="margin-bottom:10px;" />
-          <button class="btn btn-primary" style="width:100%;padding:11px;" onclick="createKnowledgeNote()">✓ 存入知识库</button>
-        </div>
-
-        <div class="seg-bar">
-          <button class="seg-btn active" id="libSegContent" onclick="setLibMode('content')">🎬 内容库 (0)</button>
-          <button class="seg-btn" id="libSegKnow" onclick="setLibMode('knowledge')">🧠 知识库 (0)</button>
-        </div>
-
-        <input id="libSearchInput" class="fill-input" placeholder="🔍 在当前库内搜索标题、来源或你的批注..." oninput="renderLibrary()" style="margin-bottom:10px;" />
-        <div class="filters" id="libSubFilterBar" style="margin-bottom:8px;"></div>
-
-        <div id="libList" class="cards-grid"></div>
-      </section>
-
-      <!-- TAB 4: 投喂共建 (Batch Link Input + AI Dedupe/Essence Review Queue) -->
+      <!-- TAB 4: 投喂共建 -->
       <section id="tabAdd" class="hidden">
         <div class="section-head">
           <div>
-            <h1 class="section-title">➕ 双向共建 · 投喂与评审</h1>
-            <div style="font-size:12px;color:var(--muted);">你搜 + Gemini 搜｜先查重、取精华、去糟粕，确认后再入正式库</div>
+            <h1 class="section-title">➕ 双向共建 · 投喂与深度拆解</h1>
+            <div style="font-size:12px;color:var(--muted);">手机随手粘好视频 → Gemini 查重、转写拆解话术 → 自动送入「🎯 学习与视频总台」</div>
           </div>
         </div>
 
         <div class="two-col-desk">
-          <!-- Left: Batch Submission Box -->
           <div class="topic-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
               <h3 style="margin:0;font-size:16.5px;">📥 批量 / 单条链接填空投喂</h3>
               <button class="icon-btn" onclick="pasteFromClipboard()">📋 一键粘贴</button>
             </div>
             <p style="margin:0 0 10px;font-size:12.3px;color:var(--muted);">
-              直接粘贴抖音分享口令、小红书、YouTube、X、播客或文章链接（<b>支持一次粘多行、多条链接</b>，会自动逐条拆解），也可以直接写一句选题或能力练习想法：
+              直接粘贴抖音口令、小红书、YouTube、X 或文章链接（支持一次粘多条），写下你觉得它哪里好，Gemini 拆解后直接回流至<b>「学习与视频总台」</b>：
             </p>
-            <textarea id="inboxUrl" class="big-textarea" rows="4" placeholder="每行一条或直接粘贴带口令的分享文本...&#10;例如：&#10;9.97 复制打开抖音【某作品】https://v.douyin.com/xxx/&#10;https://x.com/someone/status/123456" style="margin-bottom:12px;"></textarea>
+            <textarea id="inboxUrl" class="big-textarea" rows="4" placeholder="粘贴视频分享口令或 URL（每行一条）..." style="margin-bottom:12px;"></textarea>
 
             <div class="quiz-label">【选择题】处理方式</div>
             <div class="angle-list" id="submitModeList">
               <div class="angle-opt selected" onclick="setSubmitMode('review', this)">
                 <span class="radio-circle"></span>
                 <div>
-                  <div style="font-weight:700;">🤖 送入「AI 去重与精华评审队列」（推荐）</div>
-                  <div style="font-size:11.5px;color:var(--muted);">由 Gemini 检查是否重复、提炼精华与糟粕风险，你拍板后再入库</div>
+                  <div style="font-weight:700;">🤖 送交 AI 查重 + 话术拆解（推荐）</div>
+                  <div style="font-size:11.5px;color:var(--muted);">核查是否重复、提取话术结构与避坑点，生成学习卡回流总台</div>
                 </div>
               </div>
               <div class="angle-opt" onclick="setSubmitMode('content', this)">
                 <span class="radio-circle"></span>
                 <div>
-                  <div style="font-weight:700;">🎬 免审直存「内容库」</div>
-                  <div style="font-size:11.5px;color:var(--muted);">直接作为视频参考或备选选题入库</div>
+                  <div style="font-weight:700;">🔬 免审直存「爆款拆解学习室」</div>
+                  <div style="font-size:11.5px;color:var(--muted);">立即进入学习与视频总台待你自行记录</div>
                 </div>
               </div>
               <div class="angle-opt" onclick="setSubmitMode('knowledge', this)">
                 <span class="radio-circle"></span>
                 <div>
-                  <div style="font-weight:700;">🧠 免审直存「知识库」</div>
-                  <div style="font-size:11.5px;color:var(--muted);">直接作为思维认知或工具笔记入库</div>
+                  <div style="font-weight:700;">🧠 免审直存「认知与知识库」</div>
+                  <div style="font-size:11.5px;color:var(--muted);">作为底层思维或工具笔记立即入库</div>
                 </div>
               </div>
             </div>
@@ -825,20 +896,19 @@
             <div class="quiz-label">【选择题】归属领域</div>
             <div class="filters" style="padding-bottom:11px;" id="addDomainBar"></div>
 
-            <div class="quiz-label">【填空题 · 选填】你觉得它哪里好 / 想借它优化什么？</div>
-            <input id="inboxNote" class="fill-input" placeholder="例如：开头反差很抓人 / 这个插件可能适合我们本地流程..." style="margin-bottom:14px;" />
+            <div class="quiz-label">【填空题 · 选填】你觉得它哪里好？（AI 会重点针对你的批注拆解）</div>
+            <input id="inboxNote" class="fill-input" placeholder="例如：主播的话术节奏和切入思路很有趣..." style="margin-bottom:14px;" />
 
-            <button class="btn btn-blue" onclick="submitInboxBatch()" id="sendInboxBtn">🚀 提交进信号台</button>
+            <button class="btn btn-blue" onclick="submitInboxBatch()" id="sendInboxBtn">🚀 提交并同步回电脑总台</button>
           </div>
 
-          <!-- Right: Review Queue -->
           <div>
             <div class="batch-bar" style="margin-top:0;">
-              <b style="color:var(--text);font-size:14.5px;">🔍 投喂评审队列（取精华 · 去糟粕）</b>
+              <b style="color:var(--text);font-size:14.5px;">🔍 投喂拆解回执队列</b>
               <div class="filters" style="padding-bottom:0;" id="revFilterBar">
                 <button class="chip active" onclick="setRevFilter('all', this)">全部</button>
                 <button class="chip" onclick="setRevFilter('open', this)">待处理</button>
-                <button class="chip" onclick="setRevFilter('accepted', this)">已采纳</button>
+                <button class="chip" onclick="setRevFilter('accepted', this)">已进总台</button>
               </div>
             </div>
             <div id="reviewQueueList"></div>
@@ -853,11 +923,11 @@
     <button class="tab-item active" id="navFeed" onclick="switchTab('feed')">
       <span class="tab-icon">📡</span><span>今日精选</span>
     </button>
+    <button class="tab-item" id="navLib" onclick="switchTab('lib')">
+      <span class="tab-icon">🎯</span><span>学习总台</span>
+    </button>
     <button class="tab-item" id="navSources" onclick="switchTab('sources')">
       <span class="tab-icon">🧭</span><span>信息源库</span>
-    </button>
-    <button class="tab-item" id="navLib" onclick="switchTab('lib')">
-      <span class="tab-icon">📚</span><span>双库沉淀</span>
     </button>
     <button class="tab-item" id="navAdd" onclick="switchTab('add')">
       <span class="tab-icon">➕</span><span>投喂共建</span>
@@ -888,12 +958,24 @@
       '底层思维与个人进化': '底层思维',
       '矩阵号方向池': '矩阵号池'
     };
+    const PROD_STAGES = [
+      ['stage1_skeleton', '① 骨架卡待拍板'],
+      ['stage2_script', '② 口播净稿打磨'],
+      ['stage3_roughcut', '③ 粗剪代码合成'],
+      ['stage4_final', '④ 精剪定稿待发']
+    ];
+    const STUDY_STATES = {
+      todo: { label: '🔴 待审视学习', cls: 'study-todo', next: 'learning' },
+      learning: { label: '🟡 拆解练习中', cls: 'study-learning', next: 'mastered' },
+      mastered: { label: '🟢 已内化掌握', cls: 'study-mastered', next: 'todo' }
+    };
 
     let auth = null;
     let feedData = { batchLabel: '', updatedAt: '', cards: [] };
     let sourcesData = { domains: DOMAINS, items: [] };
     let libraryData = { reviewQueue: [], contentItems: [], knowledgeItems: [] };
     let submissions = [];
+    let openPlayers = {};
 
     let currentTab = 'feed';
     let feedTypeFilter = 'all';
@@ -905,7 +987,7 @@
     let srcRoleFilter = 'all';
     let newSrcRoles = new Set(['思维', '能力']);
 
-    let libMode = 'content';
+    let libMode = 'projects';
     let libSubFilter = 'all';
 
     let submitMode = 'review';
@@ -918,30 +1000,73 @@
       el.classList.add('show');
       if (navigator.vibrate) navigator.vibrate(12);
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
 
+    function extractYoutubeId(url) {
+      if (!url) return '';
+      const m = String(url).match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    function normalizeOutboundUrl(url) {
+      if (!url) return '';
+      const ytId = extractYoutubeId(url);
+      if (ytId) return `https://youtu.be/${ytId}`;
+      return String(url).trim();
+    }
+
+    function buildMediaActionButtons(rawUrl, playerKey, labelText) {
+      if (!rawUrl) return '';
+      const ytId = extractYoutubeId(rawUrl);
+      const safeOut = normalizeOutboundUrl(rawUrl);
+      let html = '';
+      if (ytId) {
+        const isOpen = !!openPlayers[playerKey];
+        html += `<button class="src-link play-btn" onclick="toggleInlinePlayer('${escapeHtml(playerKey)}', '${escapeHtml(ytId)}')">${isOpen ? '⏹ 收起视频' : '▶️ 页内播放'}</button>`;
+      }
+      html += `<a class="src-link" href="${escapeHtml(safeOut)}" target="_blank" rel="noopener noreferrer external">${escapeHtml(labelText || '↗ 打开原链')}</a>`;
+      html += `<button class="src-link" title="复制链接" onclick="copyTextHint('${escapeHtml(safeOut)}')">📋</button>`;
+      return `<div style="display:flex;gap:5px;flex-wrap:wrap;">${html}</div>`;
+    }
+
+    function renderInlinePlayerBox(playerKey, rawUrl) {
+      const ytId = openPlayers[playerKey] || (openPlayers[playerKey] === undefined ? '' : extractYoutubeId(rawUrl));
+      if (!openPlayers[playerKey]) return '';
+      return `
+        <div class="yt-embed-wrap">
+          <iframe src="https://www.youtube.com/embed/${escapeHtml(openPlayers[playerKey])}?playsinline=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      `;
+    }
+
+    function toggleInlinePlayer(playerKey, ytId) {
+      if (openPlayers[playerKey]) {
+        delete openPlayers[playerKey];
+      } else {
+        openPlayers[playerKey] = ytId;
+      }
+      renderCards();
+      renderLibrary();
+    }
+
     function initStaticControls() {
-      // Feed domain chips
       document.getElementById('feedDomainBar').innerHTML =
         `<button class="chip active" onclick="setFeedDomain('all', this)">全部领域</button>` +
         DOMAINS.map((d) => `<button class="chip" onclick="setFeedDomain('${escapeHtml(d)}', this)">${escapeHtml(SHORT_DOM[d] || d)}</button>`).join('');
 
-      // Source domain chips
       document.getElementById('srcDomainBar').innerHTML =
         `<button class="chip active" onclick="setSrcDomain('all', this)">全部领域</button>` +
         DOMAINS.map((d) => `<button class="chip" onclick="setSrcDomain('${escapeHtml(d)}', this)">${escapeHtml(SHORT_DOM[d] || d)}</button>`).join('');
 
-      // Add domain chips
       document.getElementById('addDomainBar').innerHTML =
         `<button class="chip active" onclick="selectAddDomain('自动判断', this)">自动判断</button>` +
         DOMAINS.map((d) => `<button class="chip" onclick="selectAddDomain('${escapeHtml(d)}', this)">${escapeHtml(SHORT_DOM[d] || d)}</button>`).join('');
 
-      // Select dropdowns
       const domOpts = DOMAINS.map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
       document.getElementById('newSrcDomain').innerHTML = domOpts;
       document.getElementById('knwDomain').innerHTML = domOpts;
@@ -977,12 +1102,16 @@
     }
 
     async function loadAuth() {
+      if (location.hash && location.hash.includes('tab=')) {
+        const mTab = location.hash.match(/tab=(feed|lib|sources|add)/);
+        if (mTab) currentTab = mTab[1];
+      }
       if (location.hash && location.hash.includes('pair=')) {
         try {
-          const parsed = decodePair(location.hash);
+          const parsed = decodePair(location.hash.split('&')[0]);
           await persistAuth(parsed);
           history.replaceState(null, '', location.pathname + location.search);
-          showToast('✅ 已配对直连 KKang 信号台');
+          showToast('✅ 已自动配对同步电脑与手机总台');
         } catch (e) { console.error(e); }
       }
       if (!auth) {
@@ -1000,7 +1129,7 @@
         } catch (_) {}
       }
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-      const isMobileUA = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      const isMobileUA = /iPhone|iPad|iPod|Android|HarmonyOS/i.test(navigator.userAgent);
       document.getElementById('installBanner').classList.toggle('hidden', !auth || isStandalone || !isMobileUA);
       document.getElementById('copyPairBtn').classList.toggle('hidden', !auth);
       document.getElementById('deskCopyPairBtn').classList.toggle('hidden', !auth);
@@ -1012,7 +1141,7 @@
         return false;
       }
       document.getElementById('pairSection').classList.add('hidden');
-      updateSyncIndicators(true, '已连接本机信号台');
+      updateSyncIndicators(true, '电脑 ↔ 手机已实时同步');
       switchTab(currentTab);
       return true;
     }
@@ -1036,6 +1165,15 @@
         showToast('🔑 已复制配对码');
       } catch (_) {
         prompt('请复制以下配对码：', auth.raw);
+      }
+    }
+
+    async function copyTextHint(txt) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('📋 已复制到剪贴板');
+      } catch (_) {
+        prompt('请长按复制：', txt);
       }
     }
 
@@ -1066,7 +1204,7 @@
 
     async function refreshAll() {
       if (!auth) return;
-      updateSyncIndicators(true, '同步中...');
+      updateSyncIndicators(true, '同步云端中...');
       try {
         const g = await ghGistGet();
         if (g.files['feeds.json'] && g.files['feeds.json'].content) {
@@ -1087,11 +1225,11 @@
           const parsedSub = JSON.parse(g.files['submissions.json'].content);
           submissions = Array.isArray(parsedSub.items) ? parsedSub.items : [];
         }
-        updateSyncIndicators(true, '已同步 · ' + (feedData.batchLabel ? feedData.batchLabel.slice(0, 14) : '最新'));
+        updateSyncIndicators(true, '电脑 ↔ 手机已实时同步');
         renderAll();
       } catch (e) {
         console.error(e);
-        updateSyncIndicators(false, '同步重试');
+        updateSyncIndicators(false, '网络重试');
         showToast('⚠️ 同步失败：' + e.message);
       }
     }
@@ -1099,8 +1237,8 @@
     function renderAll() {
       updateStatsAndBadges();
       renderCards();
-      renderSources();
       renderLibrary();
+      renderSources();
       renderReviewQueue();
     }
 
@@ -1108,23 +1246,25 @@
       const dismissed = getDismissed();
       const visibleFeeds = (feedData.cards || []).filter((c) => !dismissed.includes(c.id));
       const activeSrcs = (sourcesData.items || []).filter((s) => s.tier !== 'archived');
-      const sSrcs = activeSrcs.filter((s) => s.tier === 'S');
-      const cntLen = (libraryData.contentItems || []).length;
+      const allCnt = libraryData.contentItems || [];
+      const projCnt = allCnt.filter((x) => x.status === 'approved').length;
+      const studyCnt = allCnt.filter((x) => x.status !== 'approved').length;
       const knwLen = (libraryData.knowledgeItems || []).length;
       const openRev = (libraryData.reviewQueue || []).filter((r) => r.status === 'pending_ai' || r.status === 'reviewed').length;
 
       document.getElementById('badgeFeed').textContent = visibleFeeds.length;
+      document.getElementById('badgeLib').textContent = allCnt.length + knwLen;
       document.getElementById('badgeSources').textContent = activeSrcs.length;
-      document.getElementById('badgeLib').textContent = cntLen + knwLen;
       document.getElementById('badgeAdd').textContent = openRev || (libraryData.reviewQueue || []).length;
 
-      document.getElementById('statS').textContent = sSrcs.length;
-      document.getElementById('statActiveSrc').textContent = activeSrcs.length;
-      document.getElementById('statCnt').textContent = cntLen;
+      document.getElementById('statProj').textContent = projCnt;
+      document.getElementById('statStudy').textContent = studyCnt;
       document.getElementById('statKnw').textContent = knwLen;
+      document.getElementById('statActiveSrc').textContent = activeSrcs.length;
 
-      document.getElementById('libSegContent').textContent = `🎬 内容库 (${cntLen})`;
-      document.getElementById('libSegKnow').textContent = `🧠 知识库 (${knwLen})`;
+      document.getElementById('libSegProjects').textContent = `🎬 视频立项台 (${projCnt})`;
+      document.getElementById('libSegStudy').textContent = `🔬 爆款拆解学习室 (${studyCnt})`;
+      document.getElementById('libSegKnow').textContent = `🧠 认知与知识库 (${knwLen})`;
       document.getElementById('mobileRevDot').classList.toggle('hidden', openRev === 0);
     }
 
@@ -1137,7 +1277,7 @@
       if (!arr.includes(id)) arr.push(id);
       localStorage.setItem(LS_DISMISSED, JSON.stringify(arr));
       renderAll();
-      showToast('已划走（可点右上「恢复已划走」找回）');
+      showToast('已划走');
     }
     function resetDismissed() {
       localStorage.removeItem(LS_DISMISSED);
@@ -1166,7 +1306,7 @@
       const dismissed = getDismissed();
       document.getElementById('restoreDismissBtn').classList.toggle('hidden', dismissed.length === 0);
       if (feedData.batchLabel) {
-        document.getElementById('batchTitle').textContent = `${feedData.batchLabel} · 早 06:00 / 晚 19:10 自动推送`;
+        document.getElementById('batchTitle').textContent = `${feedData.batchLabel} · 点「▶️ 页内播放」免跳 App 直接看`;
       }
       const savedCardIds = new Set([
         ...(libraryData.contentItems || []).map((x) => x.fromCardId).filter(Boolean),
@@ -1184,7 +1324,7 @@
       document.getElementById('cardCount').textContent = `显示 ${cards.length} 张`;
 
       if (!cards.length) {
-        list.innerHTML = `<div class="topic-card" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 16px;">当前筛选下暂无卡片，可切换上方分类，或去「🧭 信息源库」与「➕ 投喂共建」探索。</div>`;
+        list.innerHTML = `<div class="topic-card full-span" style="text-align:center;color:var(--muted);padding:34px 16px;">当前筛选下暂无卡片，去「🎯 学习与视频总台」审视已沉淀内容吧。</div>`;
         return;
       }
 
@@ -1195,7 +1335,7 @@
         const selIdx = selectedAngles[c.id] ?? 0;
         const isSaved = savedCardIds.has(c.id);
         const tier = c.sourceTier || 'S';
-        const rolesHtml = (c.roles || []).map((r) => `<span class="role-pill">${escapeHtml(r)}</span>`).join('');
+        const pKey = 'feed_' + c.id;
         const anglesHtml = (c.angles || []).map((a, idx) => `
           <div class="angle-opt ${selIdx === idx ? 'selected' : ''}" onclick="chooseAngle('${escapeHtml(c.id)}', ${idx})">
             <span class="radio-circle"></span>
@@ -1210,26 +1350,26 @@
                 <span class="tier-badge tier-${escapeHtml(tier)}">${escapeHtml(tier)}</span>
                 <span class="pillar-tag">${escapeHtml(SHORT_DOM[cDom] || cDom)}</span>
                 <span class="type-tag ${isThink ? '' : 'out'}">${isThink ? '🧠 思维·能力' : '🎬 选题·参考'}</span>
-                ${rolesHtml}
               </div>
-              <a class="src-link" href="${escapeHtml(c.sourceUrl)}" target="_blank" rel="noopener">🔗 看原作 ↗</a>
+              ${buildMediaActionButtons(c.sourceUrl, pKey, '↗ 原片')}
             </div>
+            ${renderInlinePlayerBox(pKey, c.sourceUrl)}
             <h2 class="card-title">${escapeHtml(c.title)}</h2>
-            <div class="src-meta">来源：<b>${escapeHtml(c.sourceAuthor)}</b>${c.sourcePlatform ? ' (' + escapeHtml(c.sourcePlatform) + ')' : ''} · 《${escapeHtml(c.sourceTitle)}》</div>
+            <div class="src-meta">来源：<b>${escapeHtml(c.sourceAuthor)}</b> · 《${escapeHtml(c.sourceTitle)}》</div>
             <div class="essence-box">
               <div class="essence-row"><span class="essence-lbl">核心信号｜</span>${escapeHtml(c.whyHot)}</div>
               <div class="essence-row"><span class="essence-lbl">一手增量｜</span>${escapeHtml(c.hardFact)}</div>
               <div class="essence-row"><span class="essence-lbl">去粗取精｜</span>${escapeHtml(c.ourTwist)}</div>
             </div>
-            <div class="quiz-label">【选择题】选择吸收或转化方式</div>
+            <div class="quiz-label">【选择题】选择吸收或反哺方式</div>
             <div class="angle-list">${anglesHtml}</div>
-            <div class="quiz-label">【填空题 · 选填】记一句你的感悟、判断或改编切法</div>
-            <input class="fill-input" id="note_${escapeHtml(c.id)}" placeholder="可留空，也可随手写一句批注一起存入双库..." />
+            <div class="quiz-label">【填空题 · 选填】写一句你的判断或学习批注</div>
+            <input class="fill-input" id="note_${escapeHtml(c.id)}" placeholder="可留空，存入后随时在「学习与视频总台」继续编辑..." />
             <div class="action-row-4">
               <button class="btn btn-ghost" onclick="dismissCard('${escapeHtml(c.id)}')">✕ 划走</button>
               <button class="btn btn-know" onclick="actOnFeedCard('${escapeHtml(c.id)}', 'knowledge')">🧠 存知识库</button>
-              <button class="btn btn-star" onclick="actOnFeedCard('${escapeHtml(c.id)}', 'reference')">🎬 存内容库</button>
-              <button class="btn btn-primary" onclick="actOnFeedCard('${escapeHtml(c.id)}', 'approve')">🔥 立项出脚本</button>
+              <button class="btn btn-star" onclick="actOnFeedCard('${escapeHtml(c.id)}', 'reference')">🔬 存学习室</button>
+              <button class="btn btn-primary" onclick="actOnFeedCard('${escapeHtml(c.id)}', 'approve')">🔥 立项进总台</button>
             </div>
           </article>
         `;
@@ -1258,19 +1398,20 @@
       const now = new Date().toISOString();
       const dom = c.domain || c.pillar || 'AI 前沿与工作流';
 
-      showToast('正在同步至信号台双库...');
+      showToast('正在同步至学习与视频总台...');
       try {
         if (mode === 'knowledge') {
           libraryData.knowledgeItems.unshift({
             id: 'knw_' + Date.now(),
             fromCardId: c.id,
             createdAt: now,
+            studyStatus: 'todo',
             domain: dom,
             tags: c.roles || ['思维'],
             title: c.title,
             sourceAuthor: c.sourceAuthor,
-            sourceUrl: c.sourceUrl,
-            summary: `${c.hardFact} ｜ 提炼方向：${angle}`,
+            sourceUrl: normalizeOutboundUrl(c.sourceUrl),
+            summary: `${c.hardFact} ｜ 吸收方向：${angle}`,
             userNote
           });
           await saveLibraryAndLog({
@@ -1278,25 +1419,35 @@
             createdAt: now,
             action: 'save_knowledge',
             title: c.title,
-            sourceUrl: c.sourceUrl,
+            sourceUrl: normalizeOutboundUrl(c.sourceUrl),
             domain: dom,
             userNote,
             syncedToPc: false
           });
-          showToast('🧠 已沉淀进「知识库」');
+          setLibMode('knowledge');
+          switchTab('lib');
+          showToast('🧠 已送入「总台 · 认知知识库」');
         } else {
           const isApprove = mode === 'approve';
           libraryData.contentItems.unshift({
             id: 'cnt_' + Date.now(),
             fromCardId: c.id,
             createdAt: now,
-            category: isApprove ? '已立项·待出脚本' : '视频参考/备选',
+            category: isApprove ? '已立项 · 待出骨架卡' : '视频拆解参考',
             status: isApprove ? 'approved' : 'reference',
+            prodStage: 'stage1_skeleton',
+            studyStatus: 'todo',
             domain: dom,
             title: c.title,
             sourceAuthor: c.sourceAuthor,
-            sourceUrl: c.sourceUrl,
+            sourceUrl: normalizeOutboundUrl(c.sourceUrl),
             takeaway: `${angle} ｜ ${c.ourTwist}`,
+            studyBreakdown: isApprove ? null : {
+              whyBetter: c.whyHot,
+              speechMoves: [c.hardFact],
+              filterNoise: '抓取核心结构与认知增量，不照搬表面形式。',
+              howToApply: angle
+            },
             userNote
           });
           await saveLibraryAndLog({
@@ -1307,12 +1458,14 @@
             cardId: c.id,
             pillar: dom,
             title: c.title,
-            sourceUrl: c.sourceUrl,
+            sourceUrl: normalizeOutboundUrl(c.sourceUrl),
             selectedAngle: angle,
             userNote,
             syncedToPc: false
           });
-          showToast(isApprove ? '🔥 已立项并入内容库！电脑同步将优先出骨架卡' : '🎬 已收入「内容库」参考');
+          setLibMode(isApprove ? 'projects' : 'study');
+          switchTab('lib');
+          showToast(isApprove ? '🔥 已送入「视频立项台」！' : '🔬 已送入「爆款拆解学习室」！');
         }
         if (noteEl) noteEl.value = '';
       } catch (e) {
@@ -1320,7 +1473,350 @@
       }
     }
 
-    /* ================= TAB 2: 信息源库 ================= */
+    /* ================= TAB 2: 学习与视频制作总台 ================= */
+    function toggleQuickNoteDrawer() {
+      document.getElementById('quickNoteDrawer').classList.toggle('hidden');
+    }
+    function setLibMode(m) {
+      libMode = m;
+      libSubFilter = 'all';
+      document.getElementById('libSegProjects').classList.toggle('active', m === 'projects');
+      document.getElementById('libSegStudy').classList.toggle('active', m === 'study');
+      document.getElementById('libSegKnow').classList.toggle('active', m === 'knowledge');
+      renderLibrary();
+    }
+    function setLibSubFilter(f) {
+      libSubFilter = f;
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      const subBar = document.getElementById('libSubFilterBar');
+      const list = document.getElementById('libList');
+      const q = (document.getElementById('libSearchInput').value || '').trim().toLowerCase();
+
+      if (libMode === 'projects') {
+        subBar.innerHTML = '';
+        const items = (libraryData.contentItems || []).filter((it) => {
+          if (it.status !== 'approved') return false;
+          if (q) {
+            const hay = JSON.stringify(it).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!items.length) {
+          list.innerHTML = `<div class="lib-card full-span" style="text-align:center;color:var(--muted);padding:34px 16px;">暂无在制立项视频。在「📡 今日精选」点「🔥 立项进总台」或在「🔬 拆解学习室」点「借此立项」即可开启新片。</div>`;
+          return;
+        }
+
+        list.innerHTML = items.map((it) => {
+          const curStage = it.prodStage || 'stage1_skeleton';
+          const curIdx = PROD_STAGES.findIndex((s) => s[0] === curStage);
+          const pipeHtml = PROD_STAGES.map(([stKey, stLbl], idx) => {
+            const cls = idx === curIdx ? 'active' : (idx < curIdx ? 'done' : '');
+            return `<div class="pipe-step ${cls}" onclick="setProjectStage('${escapeHtml(it.id)}', '${stKey}')">${stLbl}</div>`;
+          }).join('');
+
+          const pKey = 'proj_' + it.id;
+          const sk = it.skeleton;
+          let skHtml = '';
+          if (sk) {
+            const selT = sk.selectedTitleIdx ?? 0;
+            const titleChoices = (sk.titleOptions || []).map((tOpt, idx) => `
+              <div class="angle-opt ${selT === idx ? 'selected' : ''}" onclick="selectSkeletonTitle('${escapeHtml(it.id)}', ${idx})">
+                <span class="radio-circle"></span>
+                <div>${escapeHtml(tOpt)}</div>
+              </div>
+            `).join('');
+            const actsHtml = (sk.acts || []).map((a) => `<li>${escapeHtml(a)}</li>`).join('');
+            skHtml = `
+              <div class="essence-box" style="margin-top:8px;">
+                <div class="essence-row"><span class="essence-lbl">一题一脊柱｜</span>${escapeHtml(sk.spine)}</div>
+                <div class="essence-row"><span class="essence-lbl">0:00 开场钩子｜</span>${escapeHtml(sk.hook00)}</div>
+                <div class="essence-row"><span class="essence-lbl">五幕骨架排布｜</span><ul class="moves-list">${actsHtml}</ul></div>
+              </div>
+              <div class="quiz-label">【选择题】点选本片主标题方案（手机/电脑实时同步）</div>
+              <div class="angle-list">${titleChoices}</div>
+            `;
+          } else {
+            skHtml = `<div class="essence-box"><div class="essence-row">${escapeHtml(it.takeaway || '等待下次同步生成完整 1 页骨架决策卡，或直接复制下方指令发到聊天立即生成。')}</div></div>`;
+          }
+
+          const cmdPrompt = sk && sk.nextActionPrompt
+            ? sk.nextActionPrompt
+            : `请为我刚在信号台立项的《${it.title}》（参考：${it.sourceUrl || '无'}）按 v9.2 规范输出第 1 步《1 页骨架决策卡》及完整口播净稿。`;
+
+          return `
+            <article class="lib-card approved-project full-span">
+              <div class="card-head">
+                <div class="tag-row">
+                  <span class="type-tag out">🎬 在制立项片</span>
+                  <span class="pillar-tag">${escapeHtml(SHORT_DOM[it.domain] || it.domain || '综合')}</span>
+                  <span class="role-pill">${escapeHtml(it.category || '')}</span>
+                </div>
+                ${buildMediaActionButtons(it.sourceUrl, pKey, '↗ 看参考原片')}
+              </div>
+              <h2 class="card-title" style="font-size:18px;">${escapeHtml(it.title)}</h2>
+              <div class="src-meta">参考底本：${escapeHtml(it.sourceAuthor || '原创立项')} · 立项于 ${(it.createdAt || '').slice(0, 16).replace('T', ' ')}</div>
+
+              <div class="quiz-label">📊 视频 4 步进度总控（点击可切换当前阶段）</div>
+              <div class="pipeline-bar">${pipeHtml}</div>
+
+              ${renderInlinePlayerBox(pKey, it.sourceUrl)}
+              ${skHtml}
+
+              ${it.userNote ? `<div class="note-banner">📝 我的导演批注：${escapeHtml(it.userNote)}</div>` : ''}
+              <div class="mini-actions">
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                  <button class="mini-btn on" onclick="copyTextHint('${escapeHtml(cmdPrompt)}')">📋 一键复制「推进下一步口播稿」指令</button>
+                  <button class="mini-btn" onclick="editLibNote('content', '${escapeHtml(it.id)}')">✏️ 写导演批注</button>
+                  <button class="mini-btn" onclick="demoteProjectToStudy('${escapeHtml(it.id)}')">↩ 退回拆解学习室</button>
+                </div>
+                <button class="mini-btn danger" onclick="deleteLibItem('content', '${escapeHtml(it.id)}')">移出</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+      } else if (libMode === 'study') {
+        const filters = [
+          ['all', '全部学习卡'],
+          ['todo', '🔴 待审视学习'],
+          ['learning', '🟡 拆解练习中'],
+          ['mastered', '🟢 已内化掌握']
+        ];
+        subBar.innerHTML = filters.map(([val, lbl]) =>
+          `<button class="chip ${libSubFilter === val ? 'active' : ''}" onclick="setLibSubFilter('${val}')">${lbl}</button>`
+        ).join('');
+
+        const items = (libraryData.contentItems || []).filter((it) => {
+          if (it.status === 'approved') return false;
+          const st = it.studyStatus || 'todo';
+          if (libSubFilter !== 'all' && st !== libSubFilter) return false;
+          if (q && !JSON.stringify(it).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (!items.length) {
+          list.innerHTML = `<div class="lib-card full-span" style="text-align:center;color:var(--muted);padding:32px 16px;">当前筛选下暂无拆解学习卡。</div>`;
+          return;
+        }
+
+        list.innerHTML = items.map((it) => {
+          const stKey = it.studyStatus || 'todo';
+          const stMeta = STUDY_STATES[stKey] || STUDY_STATES.todo;
+          const pKey = 'study_' + it.id;
+          const bd = it.studyBreakdown;
+          let bdHtml = '';
+          if (bd) {
+            const movesHtml = (bd.speechMoves || []).map((m) => `<li>${escapeHtml(m)}</li>`).join('');
+            bdHtml = `
+              <div class="essence-box green-left">
+                <div class="essence-row"><span class="essence-lbl">爆点与对照｜</span>${escapeHtml(bd.whyBetter || '')}</div>
+                ${movesHtml ? `<div class="essence-row"><span class="essence-lbl">话术与节奏拆解｜</span><ul class="moves-list">${movesHtml}</ul></div>` : ''}
+                ${bd.filterNoise ? `<div class="essence-row"><span class="essence-lbl">去其糟粕·边界｜</span>${escapeHtml(bd.filterNoise)}</div>` : ''}
+                ${bd.howToApply ? `<div class="essence-row"><span class="essence-lbl">反哺我方视频｜</span>${escapeHtml(bd.howToApply)}</div>` : ''}
+              </div>
+            `;
+          } else if (it.takeaway) {
+            bdHtml = `<div class="essence-box green-left"><div class="essence-row">${escapeHtml(it.takeaway)}</div></div>`;
+          }
+
+          return `
+            <article class="lib-card ${bd && (bd.speechMoves || []).length > 2 ? 'full-span' : ''}">
+              <div class="card-head">
+                <div class="tag-row">
+                  <button class="study-pill ${stMeta.cls}" onclick="cycleStudyStatus('content', '${escapeHtml(it.id)}')" title="点击切换学习进度">${stMeta.label}</button>
+                  <span class="pillar-tag">${escapeHtml(SHORT_DOM[it.domain] || it.domain || '内容创作')}</span>
+                  <span class="role-pill">${escapeHtml(it.category || '拆解参考')}</span>
+                </div>
+                ${buildMediaActionButtons(it.sourceUrl, pKey, '↗ 看原片/原帖')}
+              </div>
+              ${renderInlinePlayerBox(pKey, it.sourceUrl)}
+              <h3 class="card-title">${escapeHtml(it.title)}</h3>
+              <div class="src-meta">${escapeHtml(it.sourceAuthor || '投喂收录')}${it.localMediaPath ? ' · 💻 本机已缓存原片 MP4（可随时抽帧精读）' : ''}</div>
+              ${bdHtml}
+              ${it.userNote ? `<div class="note-banner">📝 我的审视笔记：${escapeHtml(it.userNote)}</div>` : ''}
+              <div class="mini-actions">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="mini-btn" onclick="editLibNote('content', '${escapeHtml(it.id)}')">✏️ 写学习笔记</button>
+                  <button class="mini-btn on" onclick="promoteContentToApprove('${escapeHtml(it.id)}')">🔥 借此套路立项拍片</button>
+                </div>
+                <button class="mini-btn danger" onclick="deleteLibItem('content', '${escapeHtml(it.id)}')">移出</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+      } else {
+        const filters = [['all', '全部领域'], ...DOMAINS.map((d) => [d, SHORT_DOM[d] || d])];
+        subBar.innerHTML = filters.map(([val, lbl]) =>
+          `<button class="chip ${libSubFilter === val ? 'active' : ''}" onclick="setLibSubFilter('${escapeHtml(val)}')">${escapeHtml(lbl)}</button>`
+        ).join('');
+
+        const items = (libraryData.knowledgeItems || []).filter((it) => {
+          if (libSubFilter !== 'all' && it.domain !== libSubFilter) return false;
+          if (q && !JSON.stringify(it).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (!items.length) {
+          list.innerHTML = `<div class="lib-card full-span" style="text-align:center;color:var(--muted);padding:32px 16px;">知识库暂无对应卡片。</div>`;
+          return;
+        }
+
+        list.innerHTML = items.map((it) => {
+          const stKey = it.studyStatus || 'todo';
+          const stMeta = STUDY_STATES[stKey] || STUDY_STATES.todo;
+          const pKey = 'knw_' + it.id;
+          const tagsHtml = (it.tags || []).map((t) => `<span class="role-pill">${escapeHtml(t)}</span>`).join('');
+          return `
+            <article class="lib-card">
+              <div class="card-head">
+                <div class="tag-row">
+                  <button class="study-pill ${stMeta.cls}" onclick="cycleStudyStatus('knowledge', '${escapeHtml(it.id)}')">${stMeta.label}</button>
+                  <span class="pillar-tag">${escapeHtml(SHORT_DOM[it.domain] || it.domain || '底层思维')}</span>
+                  ${tagsHtml}
+                </div>
+                ${buildMediaActionButtons(it.sourceUrl, pKey, '↗ 来源')}
+              </div>
+              ${renderInlinePlayerBox(pKey, it.sourceUrl)}
+              <h3 class="card-title" style="font-size:15.8px;">${escapeHtml(it.title)}</h3>
+              <div class="src-meta">${escapeHtml(it.sourceAuthor || '个人沉淀')} · ${(it.createdAt || '').slice(0, 10)}</div>
+              <div class="essence-box blue-left" style="margin-bottom:8px;">
+                <div class="essence-row">${escapeHtml(it.summary)}</div>
+              </div>
+              ${it.userNote ? `<div class="note-banner">📝 我的笔记：${escapeHtml(it.userNote)}</div>` : ''}
+              <div class="mini-actions">
+                <button class="mini-btn" onclick="editLibNote('knowledge', '${escapeHtml(it.id)}')">✏️ 写学习笔记</button>
+                <button class="mini-btn danger" onclick="deleteLibItem('knowledge', '${escapeHtml(it.id)}')">移出</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    async function setProjectStage(itemId, stageKey) {
+      const it = (libraryData.contentItems || []).find((x) => x.id === itemId);
+      if (!it) return;
+      it.prodStage = stageKey;
+      await saveLibraryAndLog(null);
+      showToast('✅ 已同步视频阶段进度');
+    }
+
+    async function selectSkeletonTitle(itemId, idx) {
+      const it = (libraryData.contentItems || []).find((x) => x.id === itemId);
+      if (!it || !it.skeleton) return;
+      it.skeleton.selectedTitleIdx = idx;
+      const chosen = (it.skeleton.titleOptions || [])[idx] || '';
+      it.skeleton.nextActionPrompt = `《Anthropic 的出走与反戈》骨架卡我已审阅确认（选定标题：${chosen}），请按 v9.2 规范写出过 lint_script.py 体检的完整口播净稿。`;
+      await saveLibraryAndLog(null);
+      showToast('🎯 已同步选定标题方案');
+    }
+
+    async function cycleStudyStatus(kind, itemId) {
+      const arr = kind === 'content' ? libraryData.contentItems : libraryData.knowledgeItems;
+      const it = (arr || []).find((x) => x.id === itemId);
+      if (!it) return;
+      const cur = it.studyStatus || 'todo';
+      it.studyStatus = (STUDY_STATES[cur] || STUDY_STATES.todo).next;
+      await saveLibraryAndLog(null);
+      showToast('已更新学习状态：' + STUDY_STATES[it.studyStatus].label);
+    }
+
+    async function demoteProjectToStudy(itemId) {
+      const it = (libraryData.contentItems || []).find((x) => x.id === itemId);
+      if (!it) return;
+      it.status = 'reference';
+      await saveLibraryAndLog(null);
+      setLibMode('study');
+      showToast('↩ 已移回爆款拆解学习室');
+    }
+
+    async function createKnowledgeNote() {
+      const title = document.getElementById('knwTitle').value.trim();
+      const domain = document.getElementById('knwDomain').value;
+      const summary = document.getElementById('knwSummary').value.trim();
+      const sourceUrl = normalizeOutboundUrl(document.getElementById('knwUrl').value.trim());
+      if (!title || !summary) {
+        showToast('请填写标题与核心内容');
+        return;
+      }
+      const now = new Date().toISOString();
+      libraryData.knowledgeItems.unshift({
+        id: 'knw_' + Date.now(),
+        createdAt: now,
+        studyStatus: 'learning',
+        domain,
+        tags: ['学习心得'],
+        title,
+        sourceAuthor: 'KKang 手记',
+        sourceUrl,
+        summary,
+        userNote: ''
+      });
+      await saveLibraryAndLog({
+        id: 'sub_' + Date.now(),
+        createdAt: now,
+        action: 'save_knowledge',
+        title,
+        domain,
+        sourceUrl,
+        syncedToPc: false
+      });
+      ['knwTitle', 'knwSummary', 'knwUrl'].forEach((id) => { document.getElementById(id).value = ''; });
+      document.getElementById('quickNoteDrawer').classList.add('hidden');
+      setLibMode('knowledge');
+      showToast('🧠 已存入知识库并同步');
+    }
+
+    async function editLibNote(kind, itemId) {
+      const arr = kind === 'content' ? libraryData.contentItems : libraryData.knowledgeItems;
+      const it = (arr || []).find((x) => x.id === itemId);
+      if (!it) return;
+      const next = prompt('输入你的学习心得或导演批注（电脑手机实时同步）：', it.userNote || '');
+      if (next === null) return;
+      it.userNote = next.trim();
+      await saveLibraryAndLog(null);
+      showToast('✏️ 笔记已双向同步');
+    }
+
+    async function promoteContentToApprove(itemId) {
+      const it = (libraryData.contentItems || []).find((x) => x.id === itemId);
+      if (!it) return;
+      it.status = 'approved';
+      it.prodStage = 'stage1_skeleton';
+      it.category = '已立项 · 待出骨架卡';
+      await saveLibraryAndLog({
+        id: 'sub_' + Date.now(),
+        createdAt: new Date().toISOString(),
+        action: 'pick_topic',
+        decision: 'approve',
+        pillar: it.domain,
+        title: it.title,
+        sourceUrl: it.sourceUrl,
+        selectedAngle: (it.studyBreakdown && it.studyBreakdown.howToApply) || it.takeaway || '按学习卡套路立项拆解骨架卡',
+        userNote: it.userNote || '',
+        syncedToPc: false
+      });
+      setLibMode('projects');
+      showToast('🔥 已转入「🎬 视频立项台」！');
+    }
+
+    async function deleteLibItem(kind, itemId) {
+      if (kind === 'content') {
+        libraryData.contentItems = (libraryData.contentItems || []).filter((x) => x.id !== itemId);
+      } else {
+        libraryData.knowledgeItems = (libraryData.knowledgeItems || []).filter((x) => x.id !== itemId);
+      }
+      await saveLibraryAndLog(null);
+      showToast('已移出该条目');
+    }
+
+    /* ================= TAB 3: 信息源库 ================= */
     function toggleAddSourceDrawer() {
       document.getElementById('addSourceDrawer').classList.toggle('hidden');
     }
@@ -1359,7 +1855,7 @@
       const aCnt = active.filter((s) => s.tier === 'A').length;
       const bCnt = active.filter((s) => s.tier === 'B').length;
       document.getElementById('srcSummaryLine').textContent =
-        `共 ${active.length} 个活跃信息源（S 核心 ${sCnt} · A 常备 ${aCnt} · B 候选 ${bCnt}）`;
+        `共 ${active.length} 个活跃信息源（S 核心 ${sCnt} · A 常备 ${aCnt} · B 候选 ${bCnt}）｜YouTube 已换为 App 兼容频道 ID 链接`;
 
       const q = (document.getElementById('srcSearchInput').value || '').trim().toLowerCase();
       const tierRank = { S: 0, A: 1, B: 2, archived: 3 };
@@ -1370,29 +1866,30 @@
         if (srcDomainFilter !== 'all' && s.domain !== srcDomainFilter) return false;
         if (srcRoleFilter !== 'all' && !(s.roles || []).includes(srcRoleFilter)) return false;
         if (q) {
-          const hay = `${s.id} ${s.name} ${s.domain} ${s.subDomain || ''} ${s.platform} ${(s.roles || []).join(' ')} ${s.why} ${s.caveat}`.toLowerCase();
+          const hay = `${s.id} ${s.name} ${s.handle || ''} ${s.domain} ${s.subDomain || ''} ${s.platform} ${(s.roles || []).join(' ')} ${s.why} ${s.caveat}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       }).sort((x, y) => (tierRank[x.tier] ?? 9) - (tierRank[y.tier] ?? 9) || String(x.id).localeCompare(String(y.id)));
 
       if (!filtered.length) {
-        list.innerHTML = `<div class="src-card" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px 16px;">未找到匹配的信息源，可调整上方筛选或点右上「＋ 新增信息源」。</div>`;
+        list.innerHTML = `<div class="src-card full-span" style="text-align:center;color:var(--muted);padding:32px 16px;">未找到匹配的信息源。</div>`;
         return;
       }
 
       list.innerHTML = filtered.map((s) => {
         const rolesHtml = (s.roles || []).map((r) => `<span class="role-pill">${escapeHtml(r)}</span>`).join('');
         const subHtml = s.subDomain ? `<span class="role-pill" style="color:#F3C38E;">${escapeHtml(s.subDomain)}</span>` : '';
+        const handleHtml = s.handle ? `<span class="mono-id">${escapeHtml(s.handle)}</span>` : '';
         let linkBtns = '';
         if (s.url) {
-          linkBtns += `<a class="src-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">🔗 直达 ↗</a>`;
+          linkBtns += `<a class="src-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer external">↗ 打开频道</a>`;
+          linkBtns += `<button class="src-link" title="复制链接" onclick="copyTextHint('${escapeHtml(s.url)}')">📋</button>`;
         } else {
-          const hint = s.searchHint || s.name;
           linkBtns += `<button class="src-link" onclick="copyTextHint('${escapeHtml(s.name)}')">🔍 搜同名</button>`;
         }
         if (s.altUrl) {
-          linkBtns += `<a class="src-link" href="${escapeHtml(s.altUrl)}" target="_blank" rel="noopener">${escapeHtml(s.altLabel || '副链')} ↗</a>`;
+          linkBtns += `<a class="src-link" href="${escapeHtml(s.altUrl)}" target="_blank" rel="noopener noreferrer external">${escapeHtml(s.altLabel || '副链')} ↗</a>`;
         }
 
         const ctrlBtns = s.tier === 'archived'
@@ -1414,6 +1911,7 @@
                 <span class="mono-id">${escapeHtml(s.id)}</span>
                 <span class="pillar-tag">${escapeHtml(SHORT_DOM[s.domain] || s.domain)}</span>
                 <span class="role-pill">${escapeHtml(s.platform)}</span>
+                ${handleHtml}
                 ${subHtml}
               </div>
               <div style="display:flex;gap:5px;">${linkBtns}</div>
@@ -1430,15 +1928,6 @@
           </article>
         `;
       }).join('');
-    }
-
-    async function copyTextHint(txt) {
-      try {
-        await navigator.clipboard.writeText(txt);
-        showToast(`📋 已复制「${txt}」，可在对应平台搜索`);
-      } catch (_) {
-        showToast(`请在平台搜索：${txt}`);
-      }
     }
 
     async function saveSourcesAndLog(logEntry) {
@@ -1481,7 +1970,7 @@
 
     async function createSource() {
       const name = document.getElementById('newSrcName').value.trim();
-      const url = document.getElementById('newSrcUrl').value.trim();
+      const url = normalizeOutboundUrl(document.getElementById('newSrcUrl').value.trim());
       const domain = document.getElementById('newSrcDomain').value;
       const platform = document.getElementById('newSrcPlatform').value;
       const tier = document.getElementById('newSrcTier').value;
@@ -1528,204 +2017,6 @@
       } catch (e) {
         showToast('❌ 保存失败：' + e.message);
       }
-    }
-
-    /* ================= TAB 3: 双库沉淀 ================= */
-    function toggleQuickNoteDrawer() {
-      document.getElementById('quickNoteDrawer').classList.toggle('hidden');
-    }
-    function setLibMode(m) {
-      libMode = m;
-      libSubFilter = 'all';
-      document.getElementById('libSegContent').classList.toggle('active', m === 'content');
-      document.getElementById('libSegKnow').classList.toggle('active', m === 'knowledge');
-      renderLibrary();
-    }
-    function setLibSubFilter(f) {
-      libSubFilter = f;
-      renderLibrary();
-    }
-
-    function renderLibrary() {
-      const subBar = document.getElementById('libSubFilterBar');
-      const list = document.getElementById('libList');
-      const q = (document.getElementById('libSearchInput').value || '').trim().toLowerCase();
-
-      if (libMode === 'content') {
-        const filters = [
-          ['all', '全部内容'],
-          ['approved', '🔥 已立项·待出脚本'],
-          ['reference', '🎬 视频参考'],
-          ['shortlist', '⭐ 待实测 / 备选']
-        ];
-        subBar.innerHTML = filters.map(([val, lbl]) =>
-          `<button class="chip ${libSubFilter === val ? 'active' : ''}" onclick="setLibSubFilter('${val}')">${lbl}</button>`
-        ).join('');
-
-        const items = (libraryData.contentItems || []).filter((it) => {
-          if (libSubFilter !== 'all' && it.status !== libSubFilter) return false;
-          if (q) {
-            const hay = `${it.title} ${it.domain || ''} ${it.sourceAuthor || ''} ${it.takeaway || ''} ${it.userNote || ''}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        if (!items.length) {
-          list.innerHTML = `<div class="lib-card" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px 16px;">内容库暂无对应条目，可在「📡 今日精选」点存内容库/立项，或在「➕ 投喂共建」添加。</div>`;
-          return;
-        }
-
-        list.innerHTML = items.map((it) => {
-          const stBadge = it.status === 'approved'
-            ? `<span class="type-tag out">🔥 已立项</span>`
-            : (it.status === 'reference' ? `<span class="type-tag">🎬 视频参考</span>` : `<span class="role-pill">⭐ 待实测/备选</span>`);
-          return `
-            <article class="lib-card">
-              <div class="card-head">
-                <div class="tag-row">
-                  ${stBadge}
-                  <span class="pillar-tag">${escapeHtml(SHORT_DOM[it.domain] || it.domain || '综合')}</span>
-                </div>
-                ${it.sourceUrl ? `<a class="src-link" href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">🔗 原片/原帖 ↗</a>` : ''}
-              </div>
-              <h3 class="card-title" style="font-size:15.5px;">${escapeHtml(it.title)}</h3>
-              <div class="src-meta">${escapeHtml(it.sourceAuthor || '手动收录')} · ${(it.createdAt || '').slice(0, 10)}</div>
-              ${it.takeaway ? `<div class="essence-box" style="margin-bottom:8px;"><div class="essence-row">${escapeHtml(it.takeaway)}</div></div>` : ''}
-              ${it.userNote ? `<div class="note-banner">📝 我的批注：${escapeHtml(it.userNote)}</div>` : ''}
-              <div class="mini-actions">
-                <div style="display:flex;gap:6px;">
-                  <button class="mini-btn" onclick="editLibNote('content', '${escapeHtml(it.id)}')">✏️ 改批注</button>
-                  ${it.status !== 'approved' ? `<button class="mini-btn on" onclick="promoteContentToApprove('${escapeHtml(it.id)}')">🔥 转为立项出脚本</button>` : ''}
-                </div>
-                <button class="mini-btn danger" onclick="deleteLibItem('content', '${escapeHtml(it.id)}')">移出</button>
-              </div>
-            </article>
-          `;
-        }).join('');
-      } else {
-        const filters = [['all', '全部领域'], ...DOMAINS.map((d) => [d, SHORT_DOM[d] || d])];
-        subBar.innerHTML = filters.map(([val, lbl]) =>
-          `<button class="chip ${libSubFilter === val ? 'active' : ''}" onclick="setLibSubFilter('${escapeHtml(val)}')">${escapeHtml(lbl)}</button>`
-        ).join('');
-
-        const items = (libraryData.knowledgeItems || []).filter((it) => {
-          if (libSubFilter !== 'all' && it.domain !== libSubFilter) return false;
-          if (q) {
-            const hay = `${it.title} ${it.domain || ''} ${it.sourceAuthor || ''} ${it.summary || ''} ${it.userNote || ''}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        if (!items.length) {
-          list.innerHTML = `<div class="lib-card" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px 16px;">知识库暂无对应卡片，可在「📡 今日精选」点存知识库，或点右上「＋ 记一条认知/笔记」。</div>`;
-          return;
-        }
-
-        list.innerHTML = items.map((it) => {
-          const tagsHtml = (it.tags || []).map((t) => `<span class="role-pill">${escapeHtml(t)}</span>`).join('');
-          return `
-            <article class="lib-card">
-              <div class="card-head">
-                <div class="tag-row">
-                  <span class="type-tag">🧠 知识卡</span>
-                  <span class="pillar-tag">${escapeHtml(SHORT_DOM[it.domain] || it.domain || '底层思维')}</span>
-                  ${tagsHtml}
-                </div>
-                ${it.sourceUrl ? `<a class="src-link" href="${escapeHtml(it.sourceUrl)}" target="_blank" rel="noopener">🔗 来源 ↗</a>` : ''}
-              </div>
-              <h3 class="card-title" style="font-size:15.5px;">${escapeHtml(it.title)}</h3>
-              <div class="src-meta">${escapeHtml(it.sourceAuthor || '个人沉淀')} · ${(it.createdAt || '').slice(0, 10)}</div>
-              <div class="essence-box" style="margin-bottom:8px;">
-                <div class="essence-row">${escapeHtml(it.summary)}</div>
-              </div>
-              ${it.userNote ? `<div class="note-banner">📝 我的批注：${escapeHtml(it.userNote)}</div>` : ''}
-              <div class="mini-actions">
-                <button class="mini-btn" onclick="editLibNote('knowledge', '${escapeHtml(it.id)}')">✏️ 改批注</button>
-                <button class="mini-btn danger" onclick="deleteLibItem('knowledge', '${escapeHtml(it.id)}')">移出</button>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-    }
-
-    async function createKnowledgeNote() {
-      const title = document.getElementById('knwTitle').value.trim();
-      const domain = document.getElementById('knwDomain').value;
-      const summary = document.getElementById('knwSummary').value.trim();
-      const sourceUrl = document.getElementById('knwUrl').value.trim();
-      if (!title || !summary) {
-        showToast('请填写标题与核心内容');
-        return;
-      }
-      const now = new Date().toISOString();
-      libraryData.knowledgeItems.unshift({
-        id: 'knw_' + Date.now(),
-        createdAt: now,
-        domain,
-        tags: ['个人笔记'],
-        title,
-        sourceAuthor: 'KKang 手记',
-        sourceUrl,
-        summary,
-        userNote: ''
-      });
-      await saveLibraryAndLog({
-        id: 'sub_' + Date.now(),
-        createdAt: now,
-        action: 'save_knowledge',
-        title,
-        domain,
-        sourceUrl,
-        syncedToPc: false
-      });
-      ['knwTitle', 'knwSummary', 'knwUrl'].forEach((id) => { document.getElementById(id).value = ''; });
-      document.getElementById('quickNoteDrawer').classList.add('hidden');
-      setLibMode('knowledge');
-      showToast('🧠 已存入知识库');
-    }
-
-    async function editLibNote(kind, itemId) {
-      const arr = kind === 'content' ? libraryData.contentItems : libraryData.knowledgeItems;
-      const it = (arr || []).find((x) => x.id === itemId);
-      if (!it) return;
-      const next = prompt('修改你的个人批注：', it.userNote || '');
-      if (next === null) return;
-      it.userNote = next.trim();
-      await saveLibraryAndLog(null);
-      showToast('✏️ 已更新批注');
-    }
-
-    async function promoteContentToApprove(itemId) {
-      const it = (libraryData.contentItems || []).find((x) => x.id === itemId);
-      if (!it) return;
-      it.status = 'approved';
-      it.category = '已立项·待出脚本';
-      await saveLibraryAndLog({
-        id: 'sub_' + Date.now(),
-        createdAt: new Date().toISOString(),
-        action: 'pick_topic',
-        decision: 'approve',
-        pillar: it.domain,
-        title: it.title,
-        sourceUrl: it.sourceUrl,
-        selectedAngle: it.takeaway || '按内容库记录拆解骨架卡',
-        userNote: it.userNote || '',
-        syncedToPc: false
-      });
-      showToast('🔥 已转为立项！电脑同步将输出骨架决策卡');
-    }
-
-    async function deleteLibItem(kind, itemId) {
-      if (kind === 'content') {
-        libraryData.contentItems = (libraryData.contentItems || []).filter((x) => x.id !== itemId);
-      } else {
-        libraryData.knowledgeItems = (libraryData.knowledgeItems || []).filter((x) => x.id !== itemId);
-      }
-      await saveLibraryAndLog(null);
-      showToast('已移出该条目');
     }
 
     /* ================= TAB 4: 投喂共建 & AI 评审队列 ================= */
@@ -1785,18 +2076,19 @@
       btn.disabled = true;
       btn.textContent = `同步 ${parsed.length} 条中...`;
       const now = new Date().toISOString();
-      const dom = addDomain === '自动判断' ? 'AI 前沿与工作流' : addDomain;
+      const dom = addDomain === '自动判断' ? '内容创作与视频表达' : addDomain;
 
       try {
         for (let i = 0; i < parsed.length; i++) {
           const p = parsed[i];
-          const cleanTitle = p.raw.replace(/https?:\/\/[^\s"'<>]+/g, '').replace(/^\d+\.\d+\s*复制打开抖音[，,]?/, '').trim() || p.url || '随手投喂条目';
+          const normU = normalizeOutboundUrl(p.url);
+          const cleanTitle = p.raw.replace(/https?:\/\/[^\s"'<>]+/g, '').replace(/^\d+\.\d+\s*复制打开抖音[，,]?/, '').trim() || normU || '随手投喂条目';
           if (submitMode === 'review') {
             libraryData.reviewQueue.unshift({
               id: `rev_${Date.now()}_${i}`,
               createdAt: now,
               rawText: p.raw,
-              url: p.url,
+              url: normU,
               title: cleanTitle.slice(0, 90),
               domain: addDomain,
               userNote: note,
@@ -1807,12 +2099,13 @@
             libraryData.contentItems.unshift({
               id: `cnt_${Date.now()}_${i}`,
               createdAt: now,
-              category: '手动直存参考',
+              category: '手动直存学习卡',
               status: 'reference',
+              studyStatus: 'todo',
               domain: dom,
               title: cleanTitle.slice(0, 90),
               sourceAuthor: '手动投喂',
-              sourceUrl: p.url,
+              sourceUrl: normU,
               takeaway: p.raw,
               userNote: note
             });
@@ -1820,11 +2113,12 @@
             libraryData.knowledgeItems.unshift({
               id: `knw_${Date.now()}_${i}`,
               createdAt: now,
+              studyStatus: 'todo',
               domain: dom,
               tags: ['手动直存'],
               title: cleanTitle.slice(0, 90),
               sourceAuthor: '手动投喂',
-              sourceUrl: p.url,
+              sourceUrl: normU,
               summary: p.raw,
               userNote: note
             });
@@ -1846,18 +2140,23 @@
         document.getElementById('inboxUrl').value = '';
         document.getElementById('inboxNote').value = '';
         showToast(submitMode === 'review'
-          ? `🚀 已提交 ${parsed.length} 条进「待 AI 评审队列」！`
-          : `✅ 已直存 ${parsed.length} 条进${submitMode === 'content' ? '内容库' : '知识库'}！`);
+          ? `🚀 已同步 ${parsed.length} 条！拆解后自动进入「学习总台」`
+          : `✅ 已直存进「学习与视频总台」！`);
         if (submitMode !== 'review') {
-          setLibMode(submitMode === 'content' ? 'content' : 'knowledge');
+          setLibMode(submitMode === 'content' ? 'study' : 'knowledge');
           switchTab('lib');
         }
       } catch (e) {
         showToast('❌ 提交失败：' + e.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = '🚀 提交进信号台';
+        btn.textContent = '🚀 提交并同步回电脑总台';
       }
+    }
+
+    function jumpToStudyWorkbench() {
+      setLibMode('study');
+      switchTab('lib');
     }
 
     function renderReviewQueue() {
@@ -1869,18 +2168,18 @@
       });
 
       if (!items.length) {
-        el.innerHTML = `<div class="lib-card" style="text-align:center;color:var(--muted);padding:26px 14px;">当前筛选下暂无投喂评审记录。在左侧粘贴链接即可与 Gemini 共建信号台。</div>`;
+        el.innerHTML = `<div class="lib-card" style="text-align:center;color:var(--muted);padding:26px 14px;">当前筛选下暂无记录。</div>`;
         return;
       }
 
       el.innerHTML = items.map((r) => {
         let statusHtml = '';
         if (r.status === 'pending_ai') {
-          statusHtml = `<span class="tier-badge tier-B">⏳ 待 Gemini 查重评审</span>`;
+          statusHtml = `<span class="tier-badge tier-B">⏳ 待 Gemini 拆解回流</span>`;
         } else if (r.status === 'reviewed') {
-          statusHtml = `<span class="tier-badge tier-S">✨ AI 已评审 · 待你拍板</span>`;
+          statusHtml = `<span class="tier-badge tier-S">✨ 已拆解 · 待你拍板</span>`;
         } else if (r.status === 'accepted') {
-          statusHtml = `<span class="type-tag">✅ 已采纳入库</span>`;
+          statusHtml = `<span class="type-tag">✅ 已反哺进「学习总台」</span>`;
         } else {
           statusHtml = `<span class="role-pill">✕ 已跳过</span>`;
         }
@@ -1888,27 +2187,31 @@
         const rev = r.aiReview;
         const reviewBox = rev ? `
           <div class="essence-box" style="margin-top:10px;margin-bottom:8px;">
-            <div class="essence-row"><span class="essence-lbl">查重结论｜</span>${escapeHtml(rev.duplicateStatus)}</div>
+            <div class="essence-row"><span class="essence-lbl">查重与关联｜</span>${escapeHtml(rev.duplicateStatus)}</div>
             <div class="essence-row"><span class="essence-lbl">取其精华｜</span>${escapeHtml(rev.essence)}</div>
             <div class="essence-row"><span class="essence-lbl">去其糟粕｜</span>${escapeHtml(rev.noiseRisk)}</div>
-            <div class="essence-row"><span class="essence-lbl">建议去向｜</span>${escapeHtml(rev.suggestedTarget)}</div>
+            <div class="essence-row"><span class="essence-lbl">总台落点｜</span>${escapeHtml(rev.suggestedTarget)}</div>
           </div>
         ` : `
           <div style="font-size:12px;color:var(--muted);margin:8px 0;">
-            下次电脑同步（06:00 / 19:10 或在聊天里喊一声）将自动补齐查重与取精华结论；也可直接点下方按钮立即入库：
+            下次同步（06:00 / 19:10 或在对话里喊一声“同步拆解”）即自动转写拆解话术并送入总台；也可点下方按钮直接入库：
           </div>
         `;
 
         const actionBar = (r.status === 'pending_ai' || r.status === 'reviewed') ? `
           <div class="mini-actions">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button class="mini-btn on" onclick="resolveReviewItem('${escapeHtml(r.id)}', 'content')">🎬 入内容库</button>
-              <button class="mini-btn on" onclick="resolveReviewItem('${escapeHtml(r.id)}', 'knowledge')">🧠 入知识库</button>
+              <button class="mini-btn on" onclick="resolveReviewItem('${escapeHtml(r.id)}', 'content')">🔬 送入拆解学习室</button>
+              <button class="mini-btn on" onclick="resolveReviewItem('${escapeHtml(r.id)}', 'knowledge')">🧠 送入知识库</button>
               <button class="mini-btn" onclick="resolveReviewItem('${escapeHtml(r.id)}', 'both')">✨ 双库都进</button>
             </div>
             <button class="mini-btn danger" onclick="resolveReviewItem('${escapeHtml(r.id)}', 'skipped')">✕ 跳过</button>
           </div>
-        ` : '';
+        ` : (r.status === 'accepted' ? `
+          <div class="mini-actions">
+            <button class="mini-btn on" onclick="jumpToStudyWorkbench()">🎯 去「学习与视频总台」审视完整拆解卡 →</button>
+          </div>
+        ` : '');
 
         return `
           <article class="lib-card">
@@ -1917,11 +2220,11 @@
                 ${statusHtml}
                 <span class="pillar-tag">${escapeHtml(SHORT_DOM[r.domain] || r.domain || '自动判断')}</span>
               </div>
-              ${r.url ? `<a class="src-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">🔗 原链 ↗</a>` : ''}
+              ${r.url ? `<a class="src-link" href="${escapeHtml(normalizeOutboundUrl(r.url))}" target="_blank" rel="noopener noreferrer external">↗ 原链</a>` : ''}
             </div>
             <div style="font-weight:750;font-size:14.5px;margin-bottom:4px;">${escapeHtml(r.title || r.rawText)}</div>
             <div style="font-size:11.5px;color:var(--muted);">${(r.createdAt || '').slice(0, 16).replace('T', ' ')}</div>
-            ${r.userNote ? `<div class="note-banner">💬 投喂备注：${escapeHtml(r.userNote)}</div>` : ''}
+            ${r.userNote ? `<div class="note-banner">💬 你的反馈：${escapeHtml(r.userNote)}</div>` : ''}
             ${reviewBox}
             ${actionBar}
           </article>
@@ -1933,7 +2236,7 @@
       const r = (libraryData.reviewQueue || []).find((x) => x.id === revId);
       if (!r) return;
       const now = new Date().toISOString();
-      const dom = (!r.domain || r.domain === '自动判断') ? 'AI 前沿与工作流' : r.domain;
+      const dom = (!r.domain || r.domain === '自动判断') ? '内容创作与视频表达' : r.domain;
       const essenceText = r.aiReview ? `${r.aiReview.essence}（注意：${r.aiReview.noiseRisk}）` : r.rawText;
 
       if (decision === 'skipped') {
@@ -1944,13 +2247,20 @@
           libraryData.contentItems.unshift({
             id: 'cnt_' + Date.now(),
             createdAt: now,
-            category: '投喂采纳参考',
+            category: '投喂拆解学习卡',
             status: 'reference',
+            studyStatus: 'todo',
             domain: dom,
             title: r.title || r.rawText.slice(0, 80),
             sourceAuthor: '投喂评审采纳',
-            sourceUrl: r.url || '',
+            sourceUrl: normalizeOutboundUrl(r.url || ''),
             takeaway: essenceText,
+            studyBreakdown: r.aiReview ? {
+              whyBetter: r.aiReview.duplicateStatus,
+              speechMoves: [r.aiReview.essence],
+              filterNoise: r.aiReview.noiseRisk,
+              howToApply: r.aiReview.suggestedTarget
+            } : null,
             userNote: r.userNote || ''
           });
         }
@@ -1958,28 +2268,28 @@
           libraryData.knowledgeItems.unshift({
             id: 'knw_' + (Date.now() + 1),
             createdAt: now,
+            studyStatus: 'todo',
             domain: dom,
             tags: ['投喂精炼'],
             title: r.title || r.rawText.slice(0, 80),
             sourceAuthor: '投喂评审采纳',
-            sourceUrl: r.url || '',
+            sourceUrl: normalizeOutboundUrl(r.url || ''),
             summary: essenceText,
             userNote: r.userNote || ''
           });
         }
       }
       await saveLibraryAndLog(null);
-      showToast(decision === 'skipped' ? '已标记跳过' : '✅ 已采纳并写入正式双库');
+      showToast(decision === 'skipped' ? '已标记跳过' : '✅ 已送入「学习与视频总台」');
     }
 
-    /* ================= Navigation ================= */
     function switchTab(tab) {
       currentTab = tab;
       if (!auth) return;
       const map = {
         feed: ['tabFeed', 'navFeed', 'railFeed'],
-        sources: ['tabSources', 'navSources', 'railSources'],
         lib: ['tabLib', 'navLib', 'railLib'],
+        sources: ['tabSources', 'navSources', 'railSources'],
         add: ['tabAdd', 'navAdd', 'railAdd']
       };
       Object.entries(map).forEach(([k, [secId, navId, railId]]) => {
