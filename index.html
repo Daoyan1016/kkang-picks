@@ -670,6 +670,8 @@
       border-radius: 14px;
       padding: 13px 14px;
       margin-bottom: 12px;
+      min-width: 0;
+      overflow-x: hidden;
     }
     .obs-panel-head {
       display: flex; justify-content: space-between; align-items: center;
@@ -703,7 +705,12 @@
     .obs-sug-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       font-size: 11.5px; padding: 4px 0; border-top: 1px dashed var(--line);
+      min-width: 0;
     }
+    .obs-sug-item > span:first-child { min-width: 0; }
+    .obs-mcell { min-width: 0; }
+    #tabObs .seg-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #tabObs .seg-btn { font-size: 11.5px; padding: 8px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .obs-diag-item {
       background: var(--card-elev);
       border-left: 3px solid var(--blue);
@@ -924,9 +931,9 @@
         <div id="obsPlatGrid" class="obs-plat-grid"></div>
 
         <div class="seg-bar">
-          <button class="seg-btn active" id="obsSegOverview" onclick="setObsMode('overview')">📈 单期横评与趋势</button>
-          <button class="seg-btn" id="obsSegDiag" onclick="setObsMode('diag')">🩺 优化诊断与待办 (0)</button>
-          <button class="seg-btn" id="obsSegPlaybook" onclick="setObsMode('playbook')">📘 发布复盘与规则</button>
+          <button class="seg-btn active" id="obsSegOverview" onclick="setObsMode('overview')">📈 横评与趋势</button>
+          <button class="seg-btn" id="obsSegDiag" onclick="setObsMode('diag')">🩺 诊断待办 (0)</button>
+          <button class="seg-btn" id="obsSegPlaybook" onclick="setObsMode('playbook')">📘 复盘与规则</button>
         </div>
 
         <div id="obsBody"></div>
@@ -2556,7 +2563,7 @@
 
     function renderObsChart(ep) {
       const snaps = ep.snapshots || [];
-      const W = 640, H = 215, PL = 46, PR = 28, PT = 20, PB = 34;
+      const W = 640, H = 225, PL = 48, PR = 34, PT = 26, PB = 34;
       const cw = W - PL - PR, ch = H - PT - PB;
       const metricCfg = {
         views: { label: '观看 / 曝光（X 为曝光）', fn: (sp, k) => sp[k] ? (k === 'x' ? sp[k].impressions : sp[k].views) : null },
@@ -2617,7 +2624,7 @@
               <button class="chip ${obsChartMetric === 'followers' ? 'active' : ''}" onclick="setObsChartMetric('followers')">粉丝</button>
             </div>
           </div>
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible;">${grid}${xLabels}${series}</svg>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:hidden;">${grid}${xLabels}${series}</svg>
           <div class="obs-legend">${legend}<span style="margin-left:auto;font-size:10.5px;">共 ${snaps.length} 个真实快照（缺测点不补零）</span></div>
         </div>
       `;
@@ -2725,7 +2732,7 @@
       document.getElementById('obsSegOverview').classList.toggle('active', obsMode === 'overview');
       document.getElementById('obsSegDiag').classList.toggle('active', obsMode === 'diag');
       document.getElementById('obsSegPlaybook').classList.toggle('active', obsMode === 'playbook');
-      document.getElementById('obsSegDiag').textContent = `🩺 优化诊断与待办 (${openActs})`;
+      document.getElementById('obsSegDiag').textContent = `🩺 诊断待办 (${openActs})`;
 
       if (obsMode === 'overview' && ep) {
         const ytLink = ep.youtubeId ? `https://youtu.be/${ep.youtubeId}` : '';
