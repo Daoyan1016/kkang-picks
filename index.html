@@ -550,18 +550,19 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
-      padding: 6px 8px calc(var(--safe-bot) + 6px);
+      padding: 6px 4px calc(var(--safe-bot) + 6px);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
     }
     .tab-item {
       background: none; border: none;
       color: var(--muted);
-      padding: 5px 2px;
-      font-size: 11px; font-weight: 660;
+      padding: 5px 1px;
+      font-size: 10px; font-weight: 660;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       cursor: pointer;
       position: relative;
+      white-space: nowrap;
     }
     .tab-item.active { color: var(--paper); }
     .tab-icon { font-size: 17px; line-height: 1; }
@@ -609,6 +610,135 @@
       font-size: 12.3px;
       color: #CBD5E1;
     }
+
+    /* === Data Observatory (数据观测台) === */
+    .obs-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 780px) { .obs-kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .obs-kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 11px 13px;
+    }
+    .obs-kpi-lbl { font-size: 11.5px; color: var(--muted); }
+    .obs-kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .obs-kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .obs-delta-up { color: var(--green); font-weight: 700; }
+    .obs-delta-flat { color: var(--muted); }
+    .obs-plat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 680px) { .obs-plat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1220px) { .obs-plat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .obs-acc-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 2.5px solid var(--line-strong);
+      border-radius: 13px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .obs-acc-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .obs-acc-name { font-size: 14.5px; font-weight: 780; }
+    .obs-acc-handle { font-size: 11px; color: var(--muted); }
+    .obs-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .obs-pill.strong { background: rgba(8, 153, 129, 0.16); color: #34D399; border: 1px solid rgba(8, 153, 129, 0.35); }
+    .obs-pill.growing { background: rgba(41, 98, 255, 0.16); color: #7AA7FF; border: 1px solid rgba(41, 98, 255, 0.35); }
+    .obs-pill.warn { background: rgba(217, 155, 90, 0.16); color: #F3C38E; border: 1px solid rgba(217, 155, 90, 0.38); }
+    .obs-pill.cooldown { background: rgba(148, 163, 184, 0.12); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .obs-acc-nums { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+    .obs-acc-big { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .obs-acc-unit { font-size: 11px; color: var(--muted); margin-left: 3px; }
+    .obs-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .obs-panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .obs-panel-title { font-size: 14px; font-weight: 760; }
+    .obs-ep-grid {
+      display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 12px;
+    }
+    @media (min-width: 860px) { .obs-ep-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .obs-metric-row {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0;
+    }
+    .obs-mcell {
+      background: var(--card-elev);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 6px 8px;
+    }
+    .obs-mcell-k { font-size: 10.5px; color: var(--muted); }
+    .obs-mcell-v { font-size: 14px; font-weight: 780; font-variant-numeric: tabular-nums; }
+    .obs-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .obs-badge {
+      font-size: 10.8px; padding: 2px 7px; border-radius: 6px; font-weight: 600;
+    }
+    .obs-badge.ok { background: rgba(8, 153, 129, 0.13); color: #5EEAD4; border: 1px solid rgba(8, 153, 129, 0.28); }
+    .obs-badge.bad { background: rgba(242, 54, 69, 0.14); color: #FDA4AF; border: 1px solid rgba(242, 54, 69, 0.32); }
+    .obs-bar-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; margin: 4px 0; }
+    .obs-bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; }
+    .obs-bar-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .obs-sug-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11.5px; padding: 4px 0; border-top: 1px dashed var(--line);
+    }
+    .obs-diag-item {
+      background: var(--card-elev);
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .obs-diag-item.win { border-left-color: var(--green); }
+    .obs-diag-item.warn { border-left-color: var(--amber); }
+    .obs-diag-item.bad { border-left-color: var(--red); }
+    .obs-todo-item {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 9px 10px; border-radius: 10px;
+      background: var(--card-elev); border: 1px solid var(--line);
+      margin-bottom: 7px; cursor: pointer;
+    }
+    .obs-todo-item.done { opacity: 0.58; }
+    .obs-todo-item.done .obs-todo-txt { text-decoration: line-through; }
+    .obs-todo-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--green); width: 15px; height: 15px; flex-shrink: 0; }
+    .obs-pri {
+      font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 5px;
+      margin-right: 5px; vertical-align: middle;
+    }
+    .obs-pri.P0 { background: rgba(242,54,69,0.2); color: #FDA4AF; }
+    .obs-pri.P1 { background: rgba(217,155,90,0.2); color: #F3C38E; }
+    .obs-pri.P2 { background: rgba(148,163,184,0.18); color: #CBD5E1; }
+    .obs-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .obs-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 560px; }
+    .obs-table th, .obs-table td {
+      text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top;
+    }
+    .obs-table th { color: var(--muted); font-weight: 700; font-size: 11px; }
+    .obs-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+    .obs-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .obs-ldot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   </style>
 </head>
 <body>
@@ -652,6 +782,9 @@
           </button>
           <button class="rail-btn" id="railLib" onclick="switchTab('lib')">
             <span>🎯 学习与视频总台</span><span class="rail-badge" id="badgeLib">0</span>
+          </button>
+          <button class="rail-btn" id="railObs" onclick="switchTab('obs')">
+            <span>📊 数据观测台</span><span class="rail-badge" id="badgeObs">0</span>
           </button>
           <button class="rail-btn" id="railSources" onclick="switchTab('sources')">
             <span>🧭 信息源库</span><span class="rail-badge" id="badgeSources">0</span>
@@ -772,6 +905,31 @@
         <div class="filters" id="libSubFilterBar" style="margin-bottom:8px;"></div>
 
         <div id="libList" class="cards-grid"></div>
+      </section>
+
+      <!-- TAB 2.5: 四平台数据观测台 -->
+      <section id="tabObs" class="hidden">
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">📊 四平台数据观测台</h1>
+            <div style="font-size:12px;color:var(--muted);" id="obsSummaryLine">仅存私密云端 Gist（公开网页零账号数据）· 电脑双击「98 刷新四平台数据」后点同步</div>
+          </div>
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+            <select id="obsEpSelect" class="sel-input" style="width:auto;min-width:170px;padding:6px 10px;font-size:12.5px;" onchange="setObsEpisode(this.value)"></select>
+            <button class="icon-btn" onclick="refreshAll()">↻ 同步</button>
+          </div>
+        </div>
+
+        <div id="obsKpiStrip" class="obs-kpi-strip"></div>
+        <div id="obsPlatGrid" class="obs-plat-grid"></div>
+
+        <div class="seg-bar">
+          <button class="seg-btn active" id="obsSegOverview" onclick="setObsMode('overview')">📈 单期横评与趋势</button>
+          <button class="seg-btn" id="obsSegDiag" onclick="setObsMode('diag')">🩺 优化诊断与待办 (0)</button>
+          <button class="seg-btn" id="obsSegPlaybook" onclick="setObsMode('playbook')">📘 发布复盘与规则</button>
+        </div>
+
+        <div id="obsBody"></div>
       </section>
 
       <!-- TAB 3: 信息源库 -->
@@ -926,6 +1084,10 @@
     <button class="tab-item" id="navLib" onclick="switchTab('lib')">
       <span class="tab-icon">🎯</span><span>学习总台</span>
     </button>
+    <button class="tab-item" id="navObs" onclick="switchTab('obs')">
+      <span class="tab-icon">📊</span><span>数据观测</span>
+      <span id="mobileObsDot" class="nav-dot hidden"></span>
+    </button>
     <button class="tab-item" id="navSources" onclick="switchTab('sources')">
       <span class="tab-icon">🧭</span><span>信息源库</span>
     </button>
@@ -974,8 +1136,14 @@
     let feedData = { batchLabel: '', updatedAt: '', cards: [] };
     let sourcesData = { domains: DOMAINS, items: [] };
     let libraryData = { reviewQueue: [], contentItems: [], knowledgeItems: [] };
+    let analyticsData = null;
     let submissions = [];
     let openPlayers = {};
+
+    let obsMode = 'overview';
+    let obsEpId = null;
+    let obsChartMetric = 'views';
+    let obsTodoFilter = 'all';
 
     let currentTab = 'feed';
     let feedTypeFilter = 'all';
@@ -1052,6 +1220,7 @@
       }
       renderCards();
       renderLibrary();
+      renderObservatory();
     }
 
     function initStaticControls() {
@@ -1103,7 +1272,7 @@
 
     async function loadAuth() {
       if (location.hash && location.hash.includes('tab=')) {
-        const mTab = location.hash.match(/tab=(feed|lib|sources|add)/);
+        const mTab = location.hash.match(/tab=(feed|lib|obs|sources|add)/);
         if (mTab) currentTab = mTab[1];
       }
       if (location.hash && location.hash.includes('pair=')) {
@@ -1137,7 +1306,7 @@
       if (!auth) {
         updateSyncIndicators(false, '待粘贴配对码');
         document.getElementById('pairSection').classList.remove('hidden');
-        ['tabFeed', 'tabSources', 'tabLib', 'tabAdd'].forEach((id) => document.getElementById(id).classList.add('hidden'));
+        ['tabFeed', 'tabSources', 'tabLib', 'tabObs', 'tabAdd'].forEach((id) => document.getElementById(id).classList.add('hidden'));
         return false;
       }
       document.getElementById('pairSection').classList.add('hidden');
@@ -1225,6 +1394,9 @@
           const parsedSub = JSON.parse(g.files['submissions.json'].content);
           submissions = Array.isArray(parsedSub.items) ? parsedSub.items : [];
         }
+        if (g.files['analytics.json'] && g.files['analytics.json'].content) {
+          try { analyticsData = JSON.parse(g.files['analytics.json'].content); } catch (_) {}
+        }
         updateSyncIndicators(true, '电脑 ↔ 手机已实时同步');
         renderAll();
       } catch (e) {
@@ -1238,6 +1410,7 @@
       updateStatsAndBadges();
       renderCards();
       renderLibrary();
+      renderObservatory();
       renderSources();
       renderReviewQueue();
     }
@@ -1254,6 +1427,15 @@
 
       document.getElementById('badgeFeed').textContent = visibleFeeds.length;
       document.getElementById('badgeLib').textContent = allCnt.length + knwLen;
+      const obsActs = (analyticsData && Array.isArray(analyticsData.episodes))
+        ? analyticsData.episodes.flatMap((e) => e.actionItems || [])
+        : [];
+      const obsPending = obsActs.filter((a) => !a.done).length;
+      const obsP0 = obsActs.filter((a) => !a.done && a.priority === 'P0').length;
+      const bObs = document.getElementById('badgeObs');
+      if (bObs) bObs.textContent = obsPending;
+      const dObs = document.getElementById('mobileObsDot');
+      if (dObs) dObs.classList.toggle('hidden', obsP0 === 0);
       document.getElementById('badgeSources').textContent = activeSrcs.length;
       document.getElementById('badgeAdd').textContent = openRev || (libraryData.reviewQueue || []).length;
 
@@ -2283,12 +2465,398 @@
       showToast(decision === 'skipped' ? '已标记跳过' : '✅ 已送入「学习与视频总台」');
     }
 
+    // === Data Observatory (四平台数据观测台) ===
+    const OBS_KEYS = ['xiaohongshu', 'douyin', 'youtube', 'x'];
+    const OBS_COLORS = { xiaohongshu: '#F23645', douyin: '#F2EEE7', youtube: '#2962FF', x: '#D99B5A' };
+    const OBS_NAMES = { xiaohongshu: '小红书', douyin: '抖音', youtube: 'YouTube', x: 'X' };
+
+    function fmtNum(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+      return Number(v).toLocaleString('zh-CN');
+    }
+    function fmtDelta(v) {
+      if (v === null || v === undefined || v === 0) return '<span class="obs-delta-flat">±0</span>';
+      return v > 0 ? `<span class="obs-delta-up">+${fmtNum(v)}</span>` : `<span style="color:var(--red);font-weight:700;">${fmtNum(v)}</span>`;
+    }
+    function fmtShortTime(iso) {
+      if (!iso) return '未采集';
+      return String(iso).slice(5, 16).replace('T', ' ');
+    }
+    function getObsEpisode() {
+      if (!analyticsData || !Array.isArray(analyticsData.episodes) || !analyticsData.episodes.length) return null;
+      if (obsEpId) {
+        const hit = analyticsData.episodes.find((e) => e.id === obsEpId);
+        if (hit) return hit;
+      }
+      obsEpId = analyticsData.episodes[0].id;
+      return analyticsData.episodes[0];
+    }
+    function setObsEpisode(id) { obsEpId = id; renderObservatory(); }
+    function setObsMode(m) { obsMode = m; renderObservatory(); }
+    function setObsChartMetric(m) { obsChartMetric = m; renderObservatory(); }
+    function setObsTodoFilter(f) { obsTodoFilter = f; renderObservatory(); }
+
+    function buildAutoDiagnoses(ep) {
+      const out = [];
+      const p = ep.platforms || {};
+      const xhs = p.xiaohongshu || {};
+      const dy = p.douyin || {};
+      const yt = p.youtube || {};
+      const xp = p.x || {};
+
+      if (xhs.ctr >= 8 || (xhs.views >= 500 && ((xhs.likes || 0) + (xhs.collects || 0)) / Math.max(1, xhs.views) >= 0.06)) {
+        const rate = (((xhs.likes || 0) + (xhs.collects || 0)) / Math.max(1, xhs.views) * 100).toFixed(1);
+        out.push({
+          cls: 'win', tag: '小红书 · 放量主力',
+          title: `封面点击率 ${xhs.ctr ?? '—'}%、赞藏率 ${rate}%，模板已跑通`,
+          body: '不要大改小红书的 3:4 暗调封面与「时间节点清单」正文结构。立刻在评论区置顶一条真诚互动并预告下一期，承接自然涨粉。'
+        });
+      }
+      if ((yt.impressions || 0) < 50) {
+        out.push({
+          cls: 'warn', tag: 'YouTube · 尚未推流',
+          title: `当前曝光仅 ${fmtNum(yt.impressions || 0)} 次，别先怀疑封面`,
+          body: '优先排查公开范围、版权主张、非面向儿童、视频语言（中文简体）、分类（科学和技术）、标签与 CC 字幕。0 订阅新号通常需等待 6–48 小时进入首轮测试池，勿删片重传。'
+        });
+      } else if ((yt.ctr || 0) < 3 && (yt.avgWatchSec || 0) >= 240) {
+        const offCnt = (yt.suggestedVideos || []).filter((s) => s.onTopic === false).length;
+        out.push({
+          cls: 'warn', tag: 'YouTube · 留存硬 / CTR 低',
+          title: `人均观看 ${yt.avgWatchText || Math.round(yt.avgWatchSec) + 's'}（内容很硬），但 CTR 仅 ${yt.ctr}%`,
+          body: offCnt > 0
+            ? `前 5 条推介来源里有 ${offCnt} 条为非 AI/英文视频，说明是前期人群错配拉低了点击率。先保持已修正的语言/分类/标签并补传 CC 字幕，观察 24–72h 纠偏后再决定是否换封面。`
+            : '推荐人群已基本精准，下一步重点测试更具反差感的 16:9 缩略图与前 15 字标题。'
+        });
+      } else if ((yt.ctr || 0) >= 5 && (yt.avgWatchSec || 0) < 120) {
+        out.push({
+          cls: 'bad', tag: 'YouTube · 高点击低留存',
+          title: `CTR ${yt.ctr}% 很吸引人，但人均只看了 ${yt.avgWatchText || '—'}`,
+          body: '属于「封面/标题预期高于开头兑现」。下期重点压缩前 15–30 秒铺垫，把最强的冲突画面和结果提前到 0:00–0:10。'
+        });
+      }
+      if ((dy.retention2sBounce || 0) >= 40 && (dy.completionRate || 0) < 5) {
+        out.push({
+          cls: 'bad', tag: '抖音 · 形式错配停池',
+          title: `5s 完播 ${dy.retention5s ?? '—'}% 合格，但 2s 跳出 ${dy.retention2sBounce}%、完播仅 ${dy.completionRate}%`,
+          body: '说明 12 分钟横屏原片不适合直接丢进抖音竖屏快滑流考核完播。下期改为双轨：先发 90–120s 紧凑精华版冲推荐流，引导观众点进主页「深度档案」合集看完整版。'
+        });
+      }
+      if (xp.searchIndexed === false) {
+        out.push({
+          cls: 'warn', tag: 'X · 全局搜索未收录',
+          title: `主帖 ${fmtNum(xp.impressions || 0)} 曝光（独立观看 ${xp.uniqueViews ?? '—'}），关键词 Latest 搜不到`,
+          body: '属于新号/刚改 @handle/未验证账号的典型搜索降权或索引延迟。切忌秒删秒重发或继续改资料；先稳号 3–7 天（每天自然评论 3–5 条），等全局能搜到短句后再单视频重发并把外链延迟 15–30 分钟。'
+        });
+      }
+      if (!out.length) {
+        out.push({ cls: 'win', tag: '状态平稳', title: '暂无触发异常诊断规则', body: '继续按 T+24h / T+72h 节奏刷新快照并观察增量曲线。' });
+      }
+      return out;
+    }
+
+    function renderObsChart(ep) {
+      const snaps = ep.snapshots || [];
+      const W = 640, H = 215, PL = 46, PR = 28, PT = 20, PB = 34;
+      const cw = W - PL - PR, ch = H - PT - PB;
+      const metricCfg = {
+        views: { label: '观看 / 曝光（X 为曝光）', fn: (sp, k) => sp[k] ? (k === 'x' ? sp[k].impressions : sp[k].views) : null },
+        yt_imp: { label: 'YouTube 曝光量', keys: ['youtube'], fn: (sp) => sp.youtube ? sp.youtube.impressions : null },
+        followers: { label: '四平台粉丝数', fn: (sp, k) => sp[k] ? sp[k].followers : null }
+      };
+      const cfg = metricCfg[obsChartMetric] || metricCfg.views;
+      const keys = cfg.keys || OBS_KEYS;
+      let maxVal = 1;
+      snaps.forEach((sp) => keys.forEach((k) => {
+        const v = cfg.fn(sp, k);
+        if (v !== null && v !== undefined && v > maxVal) maxVal = v;
+      }));
+      maxVal = Math.ceil(maxVal * 1.15);
+      const xAt = (i) => snaps.length <= 1 ? PL + cw / 2 : PL + (cw * i) / (snaps.length - 1);
+      const yAt = (v) => PT + ch - (ch * v) / maxVal;
+
+      let grid = '';
+      for (let t = 0; t <= 4; t++) {
+        const val = Math.round((maxVal * t) / 4);
+        const y = yAt(val).toFixed(1);
+        grid += `<line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3" />`;
+        grid += `<text x="${PL - 6}" y="${Number(y) + 3.5}" text-anchor="end" font-size="10" fill="#94A3B8">${val >= 1000 ? (val / 1000).toFixed(1) + 'k' : val}</text>`;
+      }
+      let xLabels = snaps.map((sp, i) =>
+        `<text x="${xAt(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#94A3B8">${escapeHtml(sp.label || fmtShortTime(sp.at))}</text>`
+      ).join('');
+
+      let series = '';
+      keys.forEach((k) => {
+        const pts = [];
+        snaps.forEach((sp, i) => {
+          const v = cfg.fn(sp, k);
+          if (v !== null && v !== undefined) pts.push({ x: xAt(i), y: yAt(v), v });
+        });
+        if (!pts.length) return;
+        const col = OBS_COLORS[k];
+        if (pts.length >= 2) {
+          const d = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
+          series += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />`;
+        }
+        pts.forEach((pt, i) => {
+          series += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${i === pts.length - 1 ? 4.2 : 3}" fill="${col}" stroke="#0B0D10" stroke-width="1.4"><title>${OBS_NAMES[k]}: ${fmtNum(pt.v)}</title></circle>`;
+          if (i === pts.length - 1) {
+            series += `<text x="${pt.x.toFixed(1)}" y="${(pt.y - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${fmtNum(pt.v)}</text>`;
+          }
+        });
+      });
+
+      const legend = keys.map((k) => `<span><i class="obs-ldot" style="background:${OBS_COLORS[k]}"></i>${OBS_NAMES[k]}</span>`).join('');
+      return `
+        <div class="obs-panel">
+          <div class="obs-panel-head">
+            <div class="obs-panel-title">📉 快照趋势曲线 · ${escapeHtml(cfg.label)}</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="chip ${obsChartMetric === 'views' ? 'active' : ''}" onclick="setObsChartMetric('views')">观看/曝光</button>
+              <button class="chip ${obsChartMetric === 'yt_imp' ? 'active' : ''}" onclick="setObsChartMetric('yt_imp')">YT 曝光</button>
+              <button class="chip ${obsChartMetric === 'followers' ? 'active' : ''}" onclick="setObsChartMetric('followers')">粉丝</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible;">${grid}${xLabels}${series}</svg>
+          <div class="obs-legend">${legend}<span style="margin-left:auto;font-size:10.5px;">共 ${snaps.length} 个真实快照（缺测点不补零）</span></div>
+        </div>
+      `;
+    }
+
+    async function saveAnalyticsToGist(toastMsg) {
+      if (!auth || !analyticsData) return;
+      analyticsData.updatedAt = new Date().toISOString();
+      try {
+        await ghGistPatchFiles({ 'analytics.json': { content: JSON.stringify(analyticsData, null, 2) } });
+        if (toastMsg) showToast(toastMsg);
+      } catch (e) {
+        showToast('⚠️ 同步失败：' + e.message);
+      }
+    }
+
+    async function toggleObsAction(epId, actId) {
+      const ep = (analyticsData?.episodes || []).find((e) => e.id === epId);
+      const act = (ep?.actionItems || []).find((a) => a.id === actId);
+      if (!act) return;
+      act.done = !act.done;
+      act.updatedAt = new Date().toISOString();
+      renderObservatory();
+      updateStatsAndBadges();
+      await saveAnalyticsToGist(act.done ? '✅ 已勾选完成并同步' : '↩ 已恢复待办并同步');
+    }
+
+    async function saveObsUserNote(epId) {
+      const ep = (analyticsData?.episodes || []).find((e) => e.id === epId);
+      const ta = document.getElementById('obsUserNoteInput');
+      if (!ep || !ta) return;
+      ep.userNote = ta.value;
+      ep.userNoteUpdatedAt = new Date().toISOString();
+      await saveAnalyticsToGist('💾 复盘备注已同步云端');
+    }
+
+    function renderObservatory() {
+      const kpiEl = document.getElementById('obsKpiStrip');
+      const platEl = document.getElementById('obsPlatGrid');
+      const bodyEl = document.getElementById('obsBody');
+      const selEl = document.getElementById('obsEpSelect');
+      const sumEl = document.getElementById('obsSummaryLine');
+      if (!kpiEl || !bodyEl) return;
+
+      if (!analyticsData || !analyticsData.accounts) {
+        kpiEl.innerHTML = '';
+        platEl.innerHTML = '';
+        selEl.innerHTML = '<option>暂无快照</option>';
+        bodyEl.innerHTML = '<div class="obs-panel" style="color:var(--muted);font-size:13px;">尚未拉取到 <code>analytics.json</code>。请在电脑桌面「KKang 四平台入口」双击 <b>98 刷新四平台数据到信号台</b>，再回来点右上角「↻ 同步」。</div>';
+        return;
+      }
+
+      const accs = analyticsData.accounts;
+      const eps = analyticsData.episodes || [];
+      const ep = getObsEpisode();
+      selEl.innerHTML = eps.map((e) => `<option value="${escapeHtml(e.id)}" ${e.id === ep?.id ? 'selected' : ''}>${escapeHtml(e.shortTitle || e.title)}</option>`).join('');
+      const up = analyticsData.upcomingEpisode;
+      sumEl.textContent = `最近更新：${fmtShortTime(analyticsData.updatedAt)} · 仅存私密 Gist` + (up ? ` · 在制下期：${up.id}《${up.title}》` : '');
+
+      const totalFol = OBS_KEYS.reduce((s, k) => s + (Number(accs[k]?.followers) || 0), 0);
+      const totalViews = ep ? ((ep.platforms.xiaohongshu?.views || 0) + (ep.platforms.douyin?.views || 0) + (ep.platforms.youtube?.views || 0) + (ep.platforms.x?.videoViews || 0)) : 0;
+      const totalImp = ep ? ((ep.platforms.xiaohongshu?.impressions || 0) + (ep.platforms.youtube?.impressions || 0) + (ep.platforms.x?.impressions || 0)) : 0;
+      const ytAvg = ep?.platforms.youtube?.avgWatchText || '—';
+      const xhsCtr = ep?.platforms.xiaohongshu?.ctr != null ? ep.platforms.xiaohongshu.ctr + '%' : '—';
+
+      kpiEl.innerHTML = `
+        <div class="obs-kpi"><div class="obs-kpi-lbl">本期四平台累计观看</div><div class="obs-kpi-val">${fmtNum(totalViews)}</div><div class="obs-kpi-sub">含 X 视频播放 · 实时口径</div></div>
+        <div class="obs-kpi"><div class="obs-kpi-lbl">已录曝光（红+YT+X）</div><div class="obs-kpi-val">${fmtNum(totalImp)}</div><div class="obs-kpi-sub">小红书曝光为 T+1 总览口径</div></div>
+        <div class="obs-kpi"><div class="obs-kpi-lbl">四平台总粉丝</div><div class="obs-kpi-val">${fmtNum(totalFol)}</div><div class="obs-kpi-sub">红 ${accs.xiaohongshu?.followers ?? 0} · 抖 ${accs.douyin?.followers ?? 0} · YT ${accs.youtube?.followers ?? 0} · X ${accs.x?.followers ?? 0}</div></div>
+        <div class="obs-kpi"><div class="obs-kpi-lbl">最高均长 / 最高 CTR</div><div class="obs-kpi-val">${escapeHtml(ytAvg)} <span style="font-size:13px;color:var(--green);">/ ${escapeHtml(xhsCtr)}</span></div><div class="obs-kpi-sub">YouTube 均长 · 小红书封面 CTR</div></div>
+      `;
+
+      platEl.innerHTML = OBS_KEYS.map((k) => {
+        const a = accs[k] || {};
+        const epP = ep?.platforms?.[k] || {};
+        const subMetric = k === 'xiaohongshu'
+          ? `<span><b class="obs-acc-big" style="font-size:16px;">${fmtNum(a.totalLikesCollects)}</b><span class="obs-acc-unit">赞藏 ${fmtDelta(a.totalLikesCollectsDelta)}</span></span>`
+          : k === 'douyin'
+          ? `<span><b class="obs-acc-big" style="font-size:16px;">${fmtNum(epP.views)}</b><span class="obs-acc-unit">播放</span></span>`
+          : k === 'youtube'
+          ? `<span><b class="obs-acc-big" style="font-size:16px;">${fmtNum(epP.impressions)}</b><span class="obs-acc-unit">曝光</span></span>`
+          : `<span><b class="obs-acc-big" style="font-size:16px;">${fmtNum(epP.impressions)}</b><span class="obs-acc-unit">主帖曝光</span></span>`;
+        const link = normalizeOutboundUrl(a.profileUrl || a.studioUrl || '');
+        return `
+          <div class="obs-acc-card" style="border-top-color:${OBS_COLORS[k]};">
+            <div class="obs-acc-head">
+              <div><div class="obs-acc-name">${escapeHtml(a.label || OBS_NAMES[k])}</div><div class="obs-acc-handle">${escapeHtml(a.handle || '')}</div></div>
+              <span class="obs-pill ${escapeHtml(a.status || 'cooldown')}">${escapeHtml(a.statusText || '观察中')}</span>
+            </div>
+            <div class="obs-acc-nums">
+              <span><b class="obs-acc-big">${fmtNum(a.followers)}</b><span class="obs-acc-unit">${k === 'youtube' ? '订阅' : '粉丝'} ${fmtDelta(a.followersDelta)}</span></span>
+              ${subMetric}
+            </div>
+            <div style="font-size:11.6px;color:#CBD5E1;line-height:1.45;">${escapeHtml(a.summaryNote || '')}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;font-size:10.5px;color:var(--muted);">
+              <span>采于 ${escapeHtml(fmtShortTime(a.lastScrapedAt))}</span>
+              ${link ? `<a class="src-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer external">↗ 主页</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const acts = ep?.actionItems || [];
+      const openActs = acts.filter((a) => !a.done).length;
+      document.getElementById('obsSegOverview').classList.toggle('active', obsMode === 'overview');
+      document.getElementById('obsSegDiag').classList.toggle('active', obsMode === 'diag');
+      document.getElementById('obsSegPlaybook').classList.toggle('active', obsMode === 'playbook');
+      document.getElementById('obsSegDiag').textContent = `🩺 优化诊断与待办 (${openActs})`;
+
+      if (obsMode === 'overview' && ep) {
+        const ytLink = ep.youtubeId ? `https://youtu.be/${ep.youtubeId}` : '';
+        const pKey = `obs-${ep.id}`;
+        const headerCard = `
+          <div class="obs-panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:11px;color:var(--amber);font-weight:700;">${escapeHtml(ep.pillar || '')} · ${escapeHtml(ep.duration || '')} · 发于 ${escapeHtml(fmtShortTime(ep.publishedAt))}</div>
+              <div style="font-size:15px;font-weight:780;margin-top:2px;">${escapeHtml(ep.title)}</div>
+            </div>
+            ${ytLink ? buildMediaActionButtons(ytLink, pKey, '↗ YouTube 原片') : ''}
+            ${ytLink ? `<div style="width:100%;">${renderInlinePlayerBox(pKey, ytLink)}</div>` : ''}
+          </div>
+        `;
+        const chartHtml = renderObsChart(ep);
+        const cardsHtml = `<div class="obs-ep-grid">${OBS_KEYS.map((k) => {
+          const d = ep.platforms[k] || {};
+          const cells = k === 'xiaohongshu' ? [
+            ['实时观看', fmtNum(d.views)], ['T+1 曝光', fmtNum(d.impressions)], ['封面 CTR', d.ctr != null ? d.ctr + '%' : '—'],
+            ['点赞 / 收藏', `${fmtNum(d.likes)} / ${fmtNum(d.collects)}`], ['评论 / 分享', `${fmtNum(d.comments)} / ${fmtNum(d.shares)}`], ['完播 / 涨粉', `${d.completionRate ?? '—'}% / +${d.newFollowers ?? 0}`]
+          ] : k === 'douyin' ? [
+            ['总播放', fmtNum(d.views)], ['平均播放时长', d.avgWatchText || '—'], ['完播率', d.completionRate != null ? d.completionRate + '%' : '—'],
+            ['5s 完播率', d.retention5s != null ? d.retention5s + '%' : '—'], ['2s 跳出率', d.retention2sBounce != null ? d.retention2sBounce + '%' : '—'], ['赞 / 评 / 转', `${fmtNum(d.likes)} / ${fmtNum(d.comments)} / ${fmtNum(d.shares)}`]
+          ] : k === 'youtube' ? [
+            ['曝光次数', fmtNum(d.impressions)], ['观看次数', fmtNum(d.views)], ['点击率 CTR', d.ctr != null ? d.ctr + '%' : '—'],
+            ['平均观看', d.avgWatchText || '—'], ['深度均长', d.deepAvgWatchText || '—'], ['赞 / 订阅', `${fmtNum(d.likes)} / +${d.newFollowers ?? 0}`]
+          ] : [
+            ['主帖曝光', fmtNum(d.impressions)], ['独立观看', fmtNum(d.uniqueViews)], ['视频播放', fmtNum(d.videoViews)],
+            ['赞 / 转 / 评', `${fmtNum(d.likes)} / ${fmtNum(d.reposts)} / ${fmtNum(d.replies)}`], ['自评曝光', fmtNum(d.replyImpressions)], ['YT 链点击', fmtNum(d.linkClicks)]
+          ];
+          const badges = (d.configBadges || []).map((b) => `<span class="obs-badge ${b.ok ? 'ok' : 'bad'}">${b.ok ? '✓' : '⚠'} ${escapeHtml(b.label)}</span>`).join('');
+          let extra = '';
+          if (k === 'youtube' && Array.isArray(d.trafficSources) && d.trafficSources.length) {
+            extra += `<div style="margin-top:9px;font-size:11px;color:var(--muted);font-weight:700;">流量来源</div>` +
+              d.trafficSources.map((s) => `<div class="obs-bar-row"><span style="width:68px;">${escapeHtml(s.name)}</span><div class="obs-bar-track"><div class="obs-bar-fill" style="width:${Math.min(100, s.pct)}%;"></div></div><span style="width:40px;text-align:right;">${s.pct}%</span></div>`).join('');
+          }
+          if (k === 'youtube' && Array.isArray(d.suggestedVideos) && d.suggestedVideos.length) {
+            extra += `<div style="margin-top:9px;font-size:11px;color:var(--muted);font-weight:700;">推介来源（纠偏前）</div>` +
+              d.suggestedVideos.map((sv) => `<div class="obs-sug-item"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(sv.title)}</span><span class="obs-badge ${sv.onTopic ? 'ok' : 'bad'}" style="font-size:9.8px;">${sv.onTopic ? '精准AI' : '跑偏'} ${sv.pct}%</span></div>`).join('');
+          }
+          const outUrl = normalizeOutboundUrl(d.url || '');
+          return `
+            <div class="obs-panel" style="margin-bottom:0;">
+              <div class="obs-panel-head" style="margin-bottom:4px;">
+                <div class="obs-panel-title"><i class="obs-ldot" style="background:${OBS_COLORS[k]};margin-right:6px;"></i>${OBS_NAMES[k]}</div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span style="font-size:10.5px;color:var(--muted);">${escapeHtml(fmtShortTime(d.publishedAt))}</span>
+                  ${outUrl ? `<a class="src-link" href="${escapeHtml(outUrl)}" target="_blank" rel="noopener noreferrer external">↗ 打开</a>` : ''}
+                </div>
+              </div>
+              <div class="obs-metric-row">${cells.map(([ck, cv]) => `<div class="obs-mcell"><div class="obs-mcell-k">${escapeHtml(ck)}</div><div class="obs-mcell-v">${escapeHtml(cv)}</div></div>`).join('')}</div>
+              <div style="font-size:12px;color:#CBD5E1;margin-top:6px;">${escapeHtml(d.verdict || '')}</div>
+              <div class="obs-badges">${badges}</div>
+              ${extra}
+            </div>
+          `;
+        }).join('')}</div>`;
+        bodyEl.innerHTML = headerCard + chartHtml + cardsHtml;
+      } else if (obsMode === 'diag' && ep) {
+        const diags = buildAutoDiagnoses(ep);
+        const filtered = acts.filter((a) => obsTodoFilter === 'all' || (obsTodoFilter === 'open' ? !a.done : a.done));
+        bodyEl.innerHTML = `
+          <div class="obs-panel">
+            <div class="obs-panel-head"><div class="obs-panel-title">🩺 自动规则诊断（基于当前实测指标）</div></div>
+            ${diags.map((d) => `<div class="obs-diag-item ${escapeHtml(d.cls)}"><div style="font-size:11px;color:var(--muted);font-weight:700;">${escapeHtml(d.tag)}</div><div style="font-size:13.5px;font-weight:760;margin:2px 0 4px;">${escapeHtml(d.title)}</div><div style="font-size:12.2px;color:#CBD5E1;">${escapeHtml(d.body)}</div></div>`).join('')}
+          </div>
+          <div class="obs-panel">
+            <div class="obs-panel-head">
+              <div class="obs-panel-title">✅ 行动待办（手机 ↔ 电脑双向勾选同步）</div>
+              <div style="display:flex;gap:5px;">
+                <button class="chip ${obsTodoFilter === 'all' ? 'active' : ''}" onclick="setObsTodoFilter('all')">全部 ${acts.length}</button>
+                <button class="chip ${obsTodoFilter === 'open' ? 'active' : ''}" onclick="setObsTodoFilter('open')">待办 ${openActs}</button>
+                <button class="chip ${obsTodoFilter === 'done' ? 'active' : ''}" onclick="setObsTodoFilter('done')">已完成 ${acts.length - openActs}</button>
+              </div>
+            </div>
+            ${filtered.map((a) => `
+              <label class="obs-todo-item ${a.done ? 'done' : ''}">
+                <input type="checkbox" ${a.done ? 'checked' : ''} onchange="toggleObsAction('${escapeHtml(ep.id)}','${escapeHtml(a.id)}')" />
+                <div style="flex:1;font-size:12.5px;">
+                  <span class="obs-pri ${escapeHtml(a.priority || 'P1')}">${escapeHtml(a.priority || 'P1')}</span>
+                  <span style="color:var(--muted);font-size:11px;margin-right:4px;">[${escapeHtml(OBS_NAMES[a.platform] || a.platform)}]</span>
+                  <span class="obs-todo-txt">${escapeHtml(a.text)}</span>
+                </div>
+              </label>
+            `).join('') || '<div style="font-size:12px;color:var(--muted);padding:6px 0;">当前筛选无待办。</div>'}
+          </div>
+          <div class="obs-panel">
+            <div class="obs-panel-head"><div class="obs-panel-title">✍️ 本期复盘备注（双向同步）</div></div>
+            <textarea id="obsUserNoteInput" class="big-textarea" rows="3" placeholder="记下你对本期标题、封面、节奏或下期选题的体感判断..." style="margin-bottom:8px;">${escapeHtml(ep.userNote || '')}</textarea>
+            <button class="btn btn-primary" style="width:100%;padding:10px;" onclick="saveObsUserNote('${escapeHtml(ep.id)}')">💾 保存复盘备注并同步</button>
+          </div>
+        `;
+      } else {
+        const pb = analyticsData.playbook || {};
+        const sk = analyticsData.skillRegistry || {};
+        bodyEl.innerHTML = `
+          <div class="obs-panel">
+            <div class="obs-panel-head"><div class="obs-panel-title">📌 首期核心复盘结论</div></div>
+            ${(pb.reviewSummary || []).map((r) => `<div class="obs-diag-item ${r.kind === 'win' ? 'win' : 'warn'}"><div style="font-size:13px;font-weight:760;margin-bottom:3px;">${r.kind === 'win' ? '✓ 做对了：' : '⚠ 避坑：'}${escapeHtml(r.title)}</div><div style="font-size:12.2px;color:#CBD5E1;">${escapeHtml(r.body)}</div></div>`).join('')}
+          </div>
+          <div class="obs-panel">
+            <div class="obs-panel-head"><div class="obs-panel-title">🧭 四平台冷启动规则对照</div></div>
+            <div class="obs-table-wrap"><table class="obs-table">
+              <thead><tr><th>平台</th><th>首轮保底</th><th>核心考核指标</th><th>观察窗口</th><th>推荐策略</th></tr></thead>
+              <tbody>${(pb.coldStartMatrix || []).map((m) => `<tr><td><b>${escapeHtml(m.platform)}</b></td><td>${escapeHtml(m.seedPool)}</td><td>${escapeHtml(m.coreMetric)}</td><td>${escapeHtml(m.window)}</td><td>${escapeHtml(m.strategy)}</td></tr>`).join('')}</tbody>
+            </table></div>
+          </div>
+          <div class="obs-panel">
+            <div class="obs-panel-head"><div class="obs-panel-title">🚦 下期发布前 5 步硬核自检</div></div>
+            ${(pb.preflightChecklist || []).map((c, i) => `<div style="font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line);color:#E2E8F0;"><b style="color:var(--amber);margin-right:6px;">0${i + 1}.</b>${escapeHtml(c)}</div>`).join('')}
+          </div>
+          <div class="obs-panel">
+            <div class="obs-panel-head"><div class="obs-panel-title">🧩 跨模型统一 Skill 注册表</div></div>
+            <div style="font-size:12.2px;color:#CBD5E1;line-height:1.7;">
+              <div><b>发布复盘 Skill：</b><code>${escapeHtml(sk.publishingSkill || 'kk-four-platform-publishing')}</code></div>
+              <div><b>权威源目录：</b><code>${escapeHtml(sk.canonicalPath || '')}</code></div>
+              <div><b>已镜像客户端：</b>${(sk.clients || []).map((c) => `<span class="obs-badge ok" style="margin-right:4px;">${escapeHtml(c)}</span>`).join('')}</div>
+              <div><b>剪辑生产 Skill：</b><code>${escapeHtml(sk.productionSkill || '')}</code></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
     function switchTab(tab) {
       currentTab = tab;
       if (!auth) return;
       const map = {
         feed: ['tabFeed', 'navFeed', 'railFeed'],
         lib: ['tabLib', 'navLib', 'railLib'],
+        obs: ['tabObs', 'navObs', 'railObs'],
         sources: ['tabSources', 'navSources', 'railSources'],
         add: ['tabAdd', 'navAdd', 'railAdd']
       };
